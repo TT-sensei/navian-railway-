@@ -802,7 +802,7 @@
       border: 2px solid var(--wood-dark);
     }
 
-    /* ============ MODAL OVERLAYS (QUIZ / SETTINGS / CLEAR) ============ */
+    /* ============ MODAL OVERLAYS (CLEAR) ============ */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -3519,8 +3519,7 @@
         <div class="title-actions">
           <button id="btn-start-game" class="btn btn-primary btn-start-cta">🚂 旅をはじめる</button>
           <button id="btn-title-encyclopedia" class="btn btn-blue">📖 図鑑・コレクション</button>
-          <button id="btn-title-settings" class="btn btn-gold">📚 学年・教科</button>
-          <button id="btn-title-mute" class="btn">🔊 音 ON</button>
+                    <button id="btn-title-mute" class="btn">🔊 音 ON</button>
         </div>
       </div>
     </section>
@@ -3539,8 +3538,7 @@
           <button id="btn-open-missions" class="btn btn-green btn-sm btn-mission-wrap">🎯 ミッション<span id="world-mission-pip" class="mission-pip">0</span></button>
           <button id="btn-open-depot" class="btn btn-gold btn-sm">🏭 列車基地</button>
           <button id="btn-open-encyclopedia" class="btn btn-blue btn-sm">📖 図鑑・コレクション</button>
-          <button id="btn-world-settings" class="btn btn-sm">📚 <span id="world-study-label">3年・算数</span></button>
-          <button id="btn-world-mute" class="btn btn-sm">🔊</button>
+                    <button id="btn-world-mute" class="btn btn-sm">🔊</button>
         </div>
       </header>
       <div class="world-body">
@@ -3572,8 +3570,7 @@
             <button id="btn-puzzle-mode-normal" class="mode-toggle-btn">🐢 じっくり</button>
           </div>
           <span class="hud-pill">🪙 <strong id="puzzle-coins">0</strong></span>
-          <button id="btn-puzzle-settings" class="btn btn-sm">📚 学習設定</button>
-          <button id="btn-puzzle-mute" class="btn btn-sm">🔊</button>
+                    <button id="btn-puzzle-mute" class="btn btn-sm">🔊</button>
         </div>
       </header>
       <div class="puzzle-layout">
@@ -3624,8 +3621,7 @@
             <button id="btn-depart" class="btn btn-primary btn-depart">🚂 出発！</button>
             <button id="btn-hint" class="btn btn-gold">💡 ヒント</button>
             <button id="btn-reset" class="btn">🔄 やり直し</button>
-            <button id="btn-quiz-gate" class="btn btn-green" style="grid-column: 1 / -1; display: none;">✨ ナビアンと学習チャレンジ！</button>
-          </div>
+                      </div>
         </aside>
       </div>
     </section>
@@ -3656,56 +3652,13 @@
           <span class="hud-pill">📖 <strong>図鑑・コレクション</strong></span>
         </div>
         <div class="top-bar-right">
-          <button id="btn-enc-practice" class="btn btn-green btn-sm">✏️ 特訓クイズ</button>
-          <button id="btn-enc-depot" class="btn btn-gold btn-sm">🏭 列車基地</button>
+                    <button id="btn-enc-depot" class="btn btn-gold btn-sm">🏭 列車基地</button>
         </div>
       </header>
       <div class="scroll-content">
         <div class="content-container" id="encyclopedia-content"></div>
       </div>
     </section>
-
-    <!-- QUIZ MODAL -->
-    <div id="modal-quiz" class="modal-backdrop" role="dialog" aria-modal="true">
-      <div class="modal-card">
-        <div class="quiz-header">
-          <img id="quiz-navian-img" class="quiz-navian-img" src="assets/sprites/navian_leaf.png" alt="ナビアン">
-          <div>
-            <span id="quiz-mode-pill" class="quiz-mode-pill">ナビアンから出題</span>
-            <p id="quiz-dialogue" class="quiz-dialogue"></p>
-          </div>
-        </div>
-        <div id="quiz-meta" style="font-size:12px;font-weight:800;color:var(--wood-mid);"></div>
-        <div id="quiz-question-box" class="quiz-question-box"></div>
-        <div id="quiz-choices" class="quiz-choices"></div>
-        <div id="quiz-feedback" class="quiz-feedback"></div>
-        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-          <button id="btn-quiz-hint" class="btn btn-gold btn-sm">💡 ヒントを見る</button>
-          <button id="btn-quiz-continue" class="btn btn-green" style="display:none;">つぎへ進む ▶</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- LEARNING SETTINGS MODAL -->
-    <div id="modal-settings" class="modal-backdrop" role="dialog" aria-modal="true">
-      <div class="modal-card">
-        <h2 class="section-title" style="margin:0;">📚 学習設定（学年・教科）</h2>
-        <p style="margin:0;font-size:13px;color:var(--ink-soft);">
-          パズルのむずかしさとは別に、いつでも学年と教科をかえられます。
-        </p>
-        <div>
-          <div style="font-weight:800;font-size:14px;margin-bottom:6px;">学年（小学1〜6年）</div>
-          <div class="settings-grid" id="settings-grade-grid"></div>
-        </div>
-        <div>
-          <div style="font-weight:800;font-size:14px;margin-bottom:6px;">教科（5教科）</div>
-          <div class="settings-grid" id="settings-subject-grid"></div>
-        </div>
-        <div style="display:flex;justify-content:flex-end;margin-top:6px;">
-          <button id="btn-settings-close" class="btn btn-primary">決定する</button>
-        </div>
-      </div>
-    </div>
 
     <!-- STAGE CLEAR MODAL -->
     <div id="modal-clear" class="modal-backdrop" role="dialog" aria-modal="true">
@@ -3816,8 +3769,7 @@
           <div id="special-reward-detail" class="special-reward-detail"></div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;">
-          <button id="btn-special-bonus-quiz" class="btn btn-gold btn-sm" style="display:none;">✨ ボーナスクイズ (+80🪙)</button>
-          <button id="btn-special-continue" class="btn btn-green" style="display:none;">つぎへ進む ▶</button>
+                    <button id="btn-special-continue" class="btn btn-green" style="display:none;">つぎへ進む ▶</button>
         </div>
       </div>
     </div>

@@ -45,17 +45,17 @@ export const OUTING_MISSIONS: OutingMissionDef[] = [
     },
   },
   {
-    id: 'm_quiz_starter',
+    id: 'm_railway_starter',
     navianId: 'star',
-    title: '学習クイズに挑戦！',
-    requestText: '学習クイズ（駅のクイズや特訓クイズ）に合計3問せいかいしよう！',
-    kind: 'quiz_correct',
-    target: 3,
+    title: 'はじめての5駅制覇！',
+    requestText: '駅を合計5駅クリアしよう！いろいろな路線を走ってみよう！',
+    kind: 'total_stages_clear',
+    target: 5,
     reward: {
       coins: 80,
-      badgeId: 'badge_quiz_3',
-      badgeIcon: '📚',
-      badgeName: 'ものしり見習いバッジ',
+      badgeId: 'badge_stages_5',
+      badgeIcon: '🚉',
+      badgeName: '駅めぐり見習いバッジ',
     },
   },
   {
@@ -165,17 +165,17 @@ export const OUTING_MISSIONS: OutingMissionDef[] = [
     },
   },
   {
-    id: 'm_quiz_master',
+    id: 'm_railway_master',
     navianId: 'hoshi',
-    title: 'ナビアン鉄道の博識博士！',
-    requestText: '学習クイズに合計10問せいかいしよう！星のように輝く知識の証だよ！',
-    kind: 'quiz_correct',
-    target: 10,
+    title: '15駅をめぐる大冒険！',
+    requestText: '駅を合計15駅クリアしよう！ナビアン鉄道の世界を広げよう！',
+    kind: 'total_stages_clear',
+    target: 15,
     reward: {
       coins: 150,
-      badgeId: 'badge_quiz_10',
-      badgeIcon: '🌟',
-      badgeName: '鉄道博士バッジ',
+      badgeId: 'badge_stages_15',
+      badgeIcon: '🗺️',
+      badgeName: '鉄道探検家バッジ',
     },
   },
   // === 新エリア＆多彩な追加ミッション ===
@@ -344,17 +344,17 @@ export const OUTING_MISSIONS: OutingMissionDef[] = [
     },
   },
   {
-    id: 'm_quiz_grand',
+    id: 'm_railway_grand',
     navianId: 'relic',
-    title: '古代の知恵・クイズ15問！',
-    requestText: '学習クイズに合計15問せいかいしよう！きみの知識は宝物だよ！',
-    kind: 'quiz_correct',
-    target: 15,
+    title: '30駅制覇の伝説！',
+    requestText: '駅を合計30駅クリアしよう！きみは伝説の運転士だ！',
+    kind: 'total_stages_clear',
+    target: 30,
     reward: {
       coins: 200,
-      badgeId: 'badge_quiz_15',
-      badgeIcon: '📜',
-      badgeName: '知恵の探検家バッジ',
+      badgeId: 'badge_stages_30',
+      badgeIcon: '🏆',
+      badgeName: '伝説の運転士バッジ',
     },
   },
   // === 分岐ルート・特別ダイヤ・新エリア追加ミッション ===
@@ -496,9 +496,6 @@ export function getMissionById(id: string): OutingMissionDef | undefined {
 
 export function getMissionProgress(save: SaveData, mission: OutingMissionDef): number {
   const stored = save.missionProgress[mission.id] ?? 0;
-  if (mission.kind === 'quiz_correct') {
-    return Math.min(mission.target, Math.max(stored, save.totalQuizCorrect));
-  }
   if (mission.kind === 'rush_streak') {
     return Math.min(mission.target, Math.max(stored, save.bestRushStreak ?? 0));
   }

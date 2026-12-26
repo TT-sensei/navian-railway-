@@ -1,10 +1,10 @@
-import { Grade, SaveData, Subject, TrainColorId } from './types';
+import { SaveData, TrainColorId } from './types';
 
 const SAVE_KEY = 'navian_railway_save_v1';
 const memoryFallback = new Map<string, string>();
 
 export const DEFAULT_SAVE: SaveData = {
-  schemaVersion: 7,
+  schemaVersion: 8,
   coins: 40,
   unlockedStageIds: ['meadow_1'],
   clearedStageIds: [],
@@ -15,11 +15,6 @@ export const DEFAULT_SAVE: SaveData = {
   unlockedColors: ['classic_red'],
   assignedSeats: ['leaf', null, null, null, null, null],
   stationLevels: {},
-  grade: 3,
-  subject: 'sansu',
-  totalQuizAnswered: 0,
-  totalQuizCorrect: 0,
-  missedQuestionIds: [],
   muted: false,
   playMode: 'rush',
   missionProgress: {},
@@ -41,8 +36,6 @@ function sanitizeSave(raw: unknown): SaveData {
     return structuredClone(DEFAULT_SAVE);
   }
   const obj = raw as Partial<SaveData>;
-  const validGrades: Grade[] = [1, 2, 3, 4, 5, 6];
-  const validSubjects: Subject[] = ['kokugo', 'sansu', 'rika', 'shakai', 'eigo'];
   const validColors: TrainColorId[] = [
     'classic_red',
     'emerald_voyage',
@@ -142,13 +135,6 @@ function sanitizeSave(raw: unknown): SaveData {
       : ['classic_red'],
     assignedSeats: seats,
     stationLevels,
-    grade: validGrades.includes(obj.grade as Grade) ? (obj.grade as Grade) : 3,
-    subject: validSubjects.includes(obj.subject as Subject) ? (obj.subject as Subject) : 'sansu',
-    totalQuizAnswered: Number.isFinite(obj.totalQuizAnswered) ? (obj.totalQuizAnswered as number) : 0,
-    totalQuizCorrect: Number.isFinite(obj.totalQuizCorrect) ? (obj.totalQuizCorrect as number) : 0,
-    missedQuestionIds: Array.isArray(obj.missedQuestionIds)
-      ? obj.missedQuestionIds.filter((s): s is string => typeof s === 'string').slice(0, 40)
-      : [],
     muted: Boolean(obj.muted),
     playMode,
     missionProgress,

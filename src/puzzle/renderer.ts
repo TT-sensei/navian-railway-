@@ -905,7 +905,7 @@ export class PuzzleRenderer {
             // if not yet connected, give the player until frac >= 0.94 before derailing!
             if (frac >= 0.72) {
               const res = resolveNextDynamicStep(board, curStep, this.train.activeSwitches);
-              if (res.ok) {
+              if ('nextSteps' in res) {
                 this.train.steps.push(...res.nextSteps);
               } else if (frac >= 0.94) {
                 this.train.progress = curIdx + 0.92;
