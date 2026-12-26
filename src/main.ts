@@ -6,11 +6,8 @@ import {
   getClaimableMissions,
   getMissionProgress,
   isMissionClaimable,
-  isMissionClaimed,
-  OUTING_MISSIONS,
 } from './data/missions';
 import { getNavianById, getStationSprite, getTrainColor, NAVIANS, TRAIN_COLORS, TRAIN_LEVELS } from './data/navians';
-import { GRADES, pickQuizQuestion, SUBJECT_LABELS, SUBJECTS } from './data/quizzes';
 import { getNextStageId, getRegionById, getRegionZone, getStageById, getStagesByRegion, REGIONS, STAGES } from './data/stages';
 import {
   getBranchOptionById,
@@ -49,8 +46,6 @@ import {
   Direction,
   OutingMissionDef,
   PlayMode,
-  QuizMode,
-  QuizQuestion,
   RouteBranchOption,
   SaveData,
   ScreenId,
@@ -87,7 +82,6 @@ class NavianRailwayApp {
   private board: BoardState | null = null;
   private moves = 0;
   private hintsUsed = 0;
-  private gateQuizCleared = false;
   private selectedSeatIndex: number | null = null;
   private missionsOpen = false;
   private missionsTab: 'list' | 'badges' = 'list';
@@ -102,6 +96,7 @@ class NavianRailwayApp {
   private specialEventBonusEarned = 0;
   private encReturnScreen: 'title' | 'world' | 'depot' = 'world';
   private clearFlowTimer: number | null = null;
+  private clearFlowGeneration = 0;
 
   // じっくりモードを初期設定にし、ドキドキモードは選択式にする
   private playMode: PlayMode = 'normal';
@@ -134,14 +129,6 @@ class NavianRailwayApp {
     tileId: number;
     moved: boolean;
     blockedDragged: boolean;
-  } | null = null;
-
-  private activeQuiz: {
-    question: QuizQuestion;
-    mode: QuizMode;
-    navianId: string;
-    solved: boolean;
-    onSolved: () => void;
   } | null = null;
 
   constructor() {
@@ -261,7 +248,6 @@ class NavianRailwayApp {
         moves: this.moves,
         trainRunning: this.puzzleRenderer.train.active,
         trainLevel: this.save.trainLevel,
-        quizOpen: this.activeQuiz !== null,
         celebrationOpen: this.celebration.isOpen(),
         missionsOpen: this.missionsOpen,
         specialEventOpen: this.specialEventOpen,
@@ -313,7 +299,6 @@ class NavianRailwayApp {
     window.game.state.moves = this.moves;
     window.game.state.trainRunning = this.puzzleRenderer.train.active;
     window.game.state.trainLevel = this.save.trainLevel;
-    window.game.state.quizOpen = this.activeQuiz !== null;
     window.game.state.celebrationOpen = this.celebration.isOpen();
     window.game.state.missionsOpen = this.missionsOpen;
     window.game.state.specialEventOpen = this.specialEventOpen;
@@ -385,11 +370,6 @@ class NavianRailwayApp {
       this.encReturnScreen = 'title';
       this.showScreen('encyclopedia');
     });
-    document.getElementById('btn-title-settings')?.addEventListener('click', () => {
-      sound.unlock();
-      sound.playClick();
-      this.openSettingsModal();
-    });
 
     // Mute toggles
     for (const id of ['btn-title-mute', 'btn-world-mute', 'btn-puzzle-mute']) {
@@ -419,10 +399,6 @@ class NavianRailwayApp {
       sound.playClick();
       this.encReturnScreen = 'world';
       this.showScreen('encyclopedia');
-    });
-    document.getElementById('btn-world-settings')?.addEventListener('click', () => {
-      sound.playClick();
-      this.openSettingsModal();
     });
 
     // World map mouse drag-to-scroll
@@ -477,11 +453,6 @@ class NavianRailwayApp {
       sound.playClick();
       this.showScreen('depot');
     });
-    document.getElementById('btn-enc-practice')?.addEventListener('click', () => {
-      sound.playClick();
-      this.startPracticeQuiz();
-    });
-
     // Puzzle controls
     document.getElementById('btn-puzzle-back')?.addEventListener('click', () => {
       sound.playClick();
@@ -489,10 +460,6 @@ class NavianRailwayApp {
       this.rushPhase = 'idle';
       this.puzzleRenderer.stopTrainRun();
       this.showScreen('world');
-    });
-    document.getElementById('btn-puzzle-settings')?.addEventListener('click', () => {
-      sound.playClick();
-      this.openSettingsModal();
     });
     document.getElementById('btn-puzzle-mode-normal')?.addEventListener('click', () => {
       sound.playClick();
@@ -517,15 +484,6 @@ class NavianRailwayApp {
       this.puzzleRenderer.stopTrainRun();
       this.showScreen('world');
     });
-    document.getElementById('btn-quiz-gate')?.addEventListener('click', () => {
-      if (!this.currentStage) return;
-      sound.playClick();
-      this.triggerStageQuiz(this.currentStage, () => {
-        this.gateQuizCleared = true;
-        this.refreshPuzzleHUD();
-      });
-    });
-
     // Puzzle board directional swipe/drag + tap-to-slide OR tap-to-rotate gear panel
     // (also works in real time during Rush Mode!)
     this.puzzleCanvas.addEventListener('pointerdown', (e) => {
@@ -656,6 +614,8 @@ class NavianRailwayApp {
 
     // Keyboard controls for puzzle sliding + Enter to depart / skip stop pause
     window.addEventListener('keydown', (e) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('button, a, input, textarea, select, [contenteditable="true"], [role="button"]')) return;
       if (!this.canManipulateBoard()) return;
       const keyMap: Record<string, Direction> = {
         ArrowUp: 'S',
@@ -688,29 +648,6 @@ class NavianRailwayApp {
           this.onDepartClick();
         }
       }
-    });
-
-    // Quiz modal buttons
-    document.getElementById('btn-quiz-hint')?.addEventListener('click', () => {
-      if (!this.activeQuiz) return;
-      sound.playClick();
-      const fb = document.getElementById('quiz-feedback')!;
-      fb.className = 'quiz-feedback show wrong';
-      fb.textContent = `💡 ヒント：${this.activeQuiz.question.hint}`;
-    });
-    document.getElementById('btn-quiz-continue')?.addEventListener('click', () => {
-      if (!this.activeQuiz || !this.activeQuiz.solved) return;
-      sound.playClick();
-      const cb = this.activeQuiz.onSolved;
-      this.closeQuizModal();
-      cb();
-    });
-
-    // Settings modal close
-    document.getElementById('btn-settings-close')?.addEventListener('click', () => {
-      sound.playClick();
-      document.getElementById('modal-settings')?.classList.remove('open');
-      this.refreshWorldUI();
     });
 
     // Clear modal buttons
@@ -803,6 +740,7 @@ class NavianRailwayApp {
   }
 
   public showScreen(screen: ScreenId): void {
+    this.clearPendingClearFlow();
     this.clearDragState();
     this.currentScreen = screen;
     for (const id of ['title', 'world', 'puzzle', 'depot', 'encyclopedia'] as ScreenId[]) {
@@ -864,12 +802,10 @@ class NavianRailwayApp {
     const coinsEl = document.getElementById('world-coins');
     const lvlEl = document.getElementById('world-train-lvl');
     const navEl = document.getElementById('world-navian-count');
-    const studyEl = document.getElementById('world-study-label');
 
     if (coinsEl) coinsEl.textContent = String(this.save.coins);
     if (lvlEl) lvlEl.textContent = `LV.${this.save.trainLevel}`;
     if (navEl) navEl.textContent = `${this.save.collectedNavianIds.length}/${NAVIANS.length}`;
-    if (studyEl) studyEl.textContent = `${this.save.grade}年・${SUBJECT_LABELS[this.save.subject]}`;
 
     const selectedReg = getRegionById(this.selectedRegionId);
     const activeZone: 'west' | 'east' = getRegionZone(selectedReg);
@@ -1269,7 +1205,6 @@ class NavianRailwayApp {
     if (
       this.currentScreen !== 'puzzle' ||
       !this.board ||
-      this.activeQuiz ||
       this.celebration.isOpen() ||
       this.specialEventOpen ||
       this.branchModalOpen ||
@@ -1306,6 +1241,7 @@ class NavianRailwayApp {
   }
 
   private startStage(stageId: string, chosenBranchOption?: RouteBranchOption | null): void {
+    this.clearPendingClearFlow();
     const stage = getStageById(stageId);
     this.currentStage = stage;
     this.activeBranchOption =
@@ -1318,7 +1254,6 @@ class NavianRailwayApp {
     this.moves = 0;
     this.hintsUsed = 0;
     this.specialEventBonusEarned = 0;
-    this.gateQuizCleared = this.playMode === 'rush' ? true : !stage.hasGateQuiz;
     this.puzzleRenderer.stopTrainRun();
     this.hideDerailOverlay();
 
@@ -1344,13 +1279,13 @@ class NavianRailwayApp {
     this.refreshPuzzleHUD();
     this.refreshRushHUD();
 
-    // If this stage introduces an uncollected Navian in Mode A, greet with a fun boarding quiz!
-    // (Countdown automatically pauses while quiz modal is open!)
-    if (stage.quizMode === 'from_navian' && !this.save.collectedNavianIds.includes(stage.navianId)) {
-      this.triggerStageQuiz(stage, () => {
-        const nav = getNavianById(stage.navianId);
-        this.setCheerMessage(stage.navianId, `ありがとう！${nav.name}も列車に乗るよ！ゴールまでよろしくね！`);
-      });
+  }
+
+  private clearPendingClearFlow(): void {
+    this.clearFlowGeneration++;
+    if (this.clearFlowTimer !== null) {
+      window.clearTimeout(this.clearFlowTimer);
+      this.clearFlowTimer = null;
     }
   }
 
@@ -1638,9 +1573,7 @@ class NavianRailwayApp {
         }
       } else if (evalRes.status === 'valid') {
         msgEl.className = 'puzzle-status-msg ok';
-        msgEl.textContent = !this.gateQuizCleared
-          ? '線路がつながったよ！出発前に駅のゲート問題をとこう！'
-          : evalRes.message;
+        msgEl.textContent = evalRes.message;
       } else if (evalRes.status === 'wrong_order') {
         msgEl.className = 'puzzle-status-msg warn';
         msgEl.textContent = evalRes.message;
@@ -1648,12 +1581,6 @@ class NavianRailwayApp {
         msgEl.className = 'puzzle-status-msg';
         msgEl.textContent = evalRes.message;
       }
-    }
-
-    // Optional gate quiz button
-    const gateBtn = document.getElementById('btn-quiz-gate') as HTMLButtonElement | null;
-    if (gateBtn) {
-      gateBtn.style.display = !this.gateQuizCleared ? 'inline-flex' : 'none';
     }
 
     // Crew cheer portrait
@@ -1770,13 +1697,7 @@ class NavianRailwayApp {
       return;
     }
 
-    // If stage has a Mode B gate challenge not yet cleared, prompt quiz before departure!
-    if (!this.gateQuizCleared) {
-      sound.playClick();
-      this.triggerStageQuiz(stage, () => {
-        this.gateQuizCleared = true;
-        this.refreshPuzzleHUD();
-        this.launchTrain(stage, evalRes.steps);
+    this.launchTrain(stage, evalRes.steps);
       });
       return;
     }
@@ -2058,11 +1979,12 @@ class NavianRailwayApp {
       }
     };
 
-    if (this.clearFlowTimer !== null) window.clearTimeout(this.clearFlowTimer);
+    this.clearPendingClearFlow();
+    const clearGeneration = this.clearFlowGeneration;
     this.clearFlowTimer = window.setTimeout(() => {
       this.clearFlowTimer = null;
-      // 画面遷移・別ステージ開始後に古いクリア演出を開かない
-      if (this.currentScreen !== 'puzzle' || this.currentStage?.id !== stage.id) return;
+      // 画面遷移・別ステージ開始・同一ステージ再開始後の古い演出を無効化
+      if (clearGeneration !== this.clearFlowGeneration || this.currentScreen !== 'puzzle' || this.currentStage?.id !== stage.id) return;
       if (shouldTriggerSpecialEvent) {
         this.openSpecialEventModal(stage, runPostSpecialFlow);
       } else {
@@ -2085,7 +2007,6 @@ class NavianRailwayApp {
     const banner = document.getElementById('special-reward-banner');
     const headline = document.getElementById('special-reward-headline');
     const detail = document.getElementById('special-reward-detail');
-    const quizBtn = document.getElementById('btn-special-bonus-quiz') as HTMLButtonElement | null;
     const contBtn = document.getElementById('btn-special-continue') as HTMLButtonElement | null;
     if (!modal || !grid || !banner || !contBtn) {
       onDone();
@@ -2120,11 +2041,6 @@ class NavianRailwayApp {
 
     banner.classList.remove('show');
     contBtn.style.display = 'none';
-    if (quizBtn) {
-      quizBtn.style.display = 'none';
-      quizBtn.disabled = false;
-      quizBtn.textContent = '✨ ボーナスクイズ (+80🪙)';
-    }
 
     const chestOptions = isFestival
       ? [
@@ -2209,29 +2125,12 @@ class NavianRailwayApp {
             if (detail) detail.textContent = extras.join(' ／ ');
             banner.classList.add('show');
             contBtn.style.display = 'inline-flex';
-            if (quizBtn) quizBtn.style.display = 'inline-flex';
           }
         }, 75);
       });
       buttons.push(btn);
       grid.appendChild(btn);
     });
-
-    if (quizBtn) {
-      quizBtn.onclick = () => {
-        sound.playClick();
-        quizBtn.disabled = true;
-        const q = pickQuizQuestion(this.save.grade, this.save.subject, this.save.missedQuestionIds, false);
-        this.openQuizModal(q, 'from_navian', hostNavianId, () => {
-          this.save.coins += 80;
-          sound.playCoin();
-          this.saveNow();
-          this.syncGameHandle();
-          quizBtn.textContent = '✅ ボーナス +80🪙 獲得！';
-          if (detail) detail.textContent += ' ／ ✨ クイズボーナス +80🪙！';
-        });
-      };
-    }
 
     contBtn.onclick = () => {
       sound.playClick();
@@ -2242,177 +2141,6 @@ class NavianRailwayApp {
     };
 
     modal.classList.add('open');
-  }
-
-  // ==================== LEARNING QUIZ SYSTEM ====================
-
-  private triggerStageQuiz(stage: StageDef, onSolved: () => void): void {
-    const q = pickQuizQuestion(this.save.grade, this.save.subject, this.save.missedQuestionIds, false);
-    this.openQuizModal(q, stage.quizMode, stage.navianId, onSolved);
-  }
-
-  private startPracticeQuiz(): void {
-    const q = pickQuizQuestion(this.save.grade, this.save.subject, this.save.missedQuestionIds, true);
-    const navId = this.save.collectedNavianIds[Math.floor(Math.random() * this.save.collectedNavianIds.length)] ?? 'leaf';
-    this.openQuizModal(q, 'help_navian', navId, () => {
-      this.save.coins += 15;
-      sound.playCoin();
-      this.saveNow();
-      this.renderEncyclopediaScreen();
-    });
-  }
-
-  private openQuizModal(
-    question: QuizQuestion,
-    mode: QuizMode,
-    navianId: string,
-    onSolved: () => void
-  ): void {
-    const shuffledChoices = [...question.choices];
-    for (let i = shuffledChoices.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffledChoices[i], shuffledChoices[j]] = [shuffledChoices[j], shuffledChoices[i]];
-    }
-    const shuffledQuestion: QuizQuestion = {
-      ...question,
-      choices: shuffledChoices,
-      answerIndex: shuffledChoices.indexOf(question.choices[question.answerIndex]),
-    };
-    this.activeQuiz = { question: shuffledQuestion, mode, navianId, solved: false, onSolved };
-    this.syncGameHandle();
-
-    const nav = getNavianById(navianId);
-    const img = document.getElementById('quiz-navian-img') as HTMLImageElement;
-    const pill = document.getElementById('quiz-mode-pill')!;
-    const dlg = document.getElementById('quiz-dialogue')!;
-    const meta = document.getElementById('quiz-meta')!;
-    const qBox = document.getElementById('quiz-question-box')!;
-    const choicesWrap = document.getElementById('quiz-choices')!;
-    const fb = document.getElementById('quiz-feedback')!;
-    const contBtn = document.getElementById('btn-quiz-continue') as HTMLButtonElement;
-
-    img.src = nav.sprite;
-    img.style.filter = nav.hueRotate ? `hue-rotate(${nav.hueRotate}deg)` : '';
-
-    if (mode === 'from_navian') {
-      pill.className = 'quiz-mode-pill';
-      pill.textContent = 'ナビアンから出題';
-      dlg.textContent = `「${nav.name}だよ！ぼくを列車に乗せてほしいな！この問題に答えてね！」`;
-    } else {
-      pill.className = 'quiz-mode-pill help';
-      pill.textContent = 'ナビアンをサポート';
-      dlg.textContent = `「${nav.name}だよ！駅のゲートを開けるのに、この問題を解かなくちゃ！答えをいっしょに選んで！」`;
-    }
-
-    meta.textContent = `小学${question.grade}年 ・ ${SUBJECT_LABELS[question.subject]}（何度でもやり直せます）`;
-    qBox.innerHTML = question.prompt.replace(/\n/g, '<br>');
-    fb.className = 'quiz-feedback';
-    fb.textContent = '';
-    contBtn.style.display = 'none';
-
-    choicesWrap.innerHTML = '';
-    shuffledQuestion.choices.forEach((choiceText, idx) => {
-      const btn = document.createElement('button');
-      btn.className = 'btn quiz-choice-btn';
-      btn.textContent = choiceText;
-      btn.addEventListener('click', () => this.handleQuizAnswer(idx, btn));
-      choicesWrap.appendChild(btn);
-    });
-
-    document.getElementById('modal-quiz')?.classList.add('open');
-  }
-
-  private handleQuizAnswer(choiceIdx: number, btn: HTMLButtonElement): void {
-    if (!this.activeQuiz || this.activeQuiz.solved) return;
-    const { question, mode } = this.activeQuiz;
-    const fb = document.getElementById('quiz-feedback')!;
-    const contBtn = document.getElementById('btn-quiz-continue') as HTMLButtonElement;
-
-    this.save.totalQuizAnswered++;
-
-    if (choiceIdx === question.answerIndex) {
-      this.activeQuiz.solved = true;
-      const beforeClaimable = new Set(getClaimableMissions(this.save).map((m) => m.id));
-      this.save.totalQuizCorrect++;
-      this.save.missedQuestionIds = this.save.missedQuestionIds.filter((id) => id !== question.id);
-      for (const m of OUTING_MISSIONS) {
-        if (m.kind === 'quiz_correct' && !isMissionClaimed(this.save, m.id)) {
-          this.save.missionProgress[m.id] = Math.min(m.target, this.save.totalQuizCorrect);
-        }
-      }
-      this.saveNow();
-      this.updateMissionPips();
-      this.syncGameHandle();
-
-      const newlyReady = getClaimableMissions(this.save).filter((m) => !beforeClaimable.has(m.id));
-      if (newlyReady.length > 0) {
-        this.showMissionToast(`🎯 ミッション達成！「${newlyReady[0].title}」`);
-      }
-
-      sound.playCorrect();
-      btn.classList.add('btn-green');
-      fb.className = 'quiz-feedback show correct';
-      fb.textContent =
-        mode === 'from_navian'
-          ? `⭕ せいかい！ ${question.explanation} 「やったー！列車に乗せてくれてありがとう！」`
-          : `⭕ せいかい！ ${question.explanation} 「すごい！駅のゲートが開いたよ！」`;
-      contBtn.style.display = 'inline-flex';
-    } else {
-      if (!this.save.missedQuestionIds.includes(question.id)) {
-        this.save.missedQuestionIds.push(question.id);
-      }
-      this.saveNow();
-      sound.playWrong();
-      btn.disabled = true;
-      fb.className = 'quiz-feedback show wrong';
-      fb.textContent = `おしい！もういちど考えてみよう！ 💡 ヒント：${question.hint}`;
-    }
-  }
-
-  private closeQuizModal(): void {
-    this.activeQuiz = null;
-    document.getElementById('modal-quiz')?.classList.remove('open');
-    this.syncGameHandle();
-  }
-
-  // ==================== LEARNING SETTINGS MODAL ====================
-
-  private openSettingsModal(): void {
-    const gradeGrid = document.getElementById('settings-grade-grid')!;
-    const subjectGrid = document.getElementById('settings-subject-grid')!;
-
-    const renderPills = () => {
-      gradeGrid.innerHTML = '';
-      for (const g of GRADES) {
-        const b = document.createElement('button');
-        b.className = `pill-choice${this.save.grade === g ? ' active' : ''}`;
-        b.textContent = `${g}年生`;
-        b.addEventListener('click', () => {
-          sound.playClick();
-          this.save.grade = g;
-          this.saveNow();
-          renderPills();
-        });
-        gradeGrid.appendChild(b);
-      }
-
-      subjectGrid.innerHTML = '';
-      for (const s of SUBJECTS) {
-        const b = document.createElement('button');
-        b.className = `pill-choice${this.save.subject === s ? ' active' : ''}`;
-        b.textContent = SUBJECT_LABELS[s];
-        b.addEventListener('click', () => {
-          sound.playClick();
-          this.save.subject = s;
-          this.saveNow();
-          renderPills();
-        });
-        subjectGrid.appendChild(b);
-      }
-    };
-
-    renderPills();
-    document.getElementById('modal-settings')?.classList.add('open');
   }
 
   // ==================== TRAIN DEPOT ====================
@@ -3293,11 +3021,10 @@ class NavianRailwayApp {
   private step(dt: number): void {
     this.titleTime += dt;
     if (this.currentScreen === 'puzzle' && this.board && this.currentStage) {
-      // Rush Mode auto-departure countdown (pauses while quiz or celebration modal is open)
+      // Rush Mode auto-departure countdown pauses while a celebration modal is open
       if (
         this.playMode === 'rush' &&
         this.rushPhase === 'countdown' &&
-        !this.activeQuiz &&
         !this.celebration.isOpen()
       ) {
         this.rushTimer = Math.max(0, this.rushTimer - dt);

@@ -1078,7 +1078,9 @@ export function evaluateRoute(board: BoardState): RouteEvaluation {
       allActivatedSwitches.add(tile.switchId);
     }
 
-    const stateKey = `${node.row},${node.col},${node.enterDir},${node.nextWp},${switchMask}`;
+    const hasVisitedEvent = node.steps.some((step) => step.isSpecialEvent) || Boolean(tile.isSpecialEvent);
+    const hasUsedBonusBranch = node.steps.some((step) => step.branchChoice === 1);
+    const stateKey = `${node.row},${node.col},${node.enterDir},${node.nextWp},${switchMask},${hasVisitedEvent ? 1 : 0},${hasUsedBonusBranch ? 1 : 0}`;
     if (bestStateVisited.has(stateKey)) continue;
     bestStateVisited.add(stateKey);
 

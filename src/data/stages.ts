@@ -260,7 +260,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 6,
     rewardCoins: 45,
     navianId: 'leaf',
-    quizMode: 'from_navian',
     stationNames: { start: '草原スタート', goal: 'ひだまり駅' },
     solvedLayout: [
       ['S:E', 'EW', 'SW'],
@@ -278,8 +277,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 8,
     rewardCoins: 55,
     navianId: 'leaf',
-    quizMode: 'help_navian',
-    hasGateQuiz: true,
     stationNames: { start: 'ひだまり駅', w1: 'そよ風駅', goal: '森の入口駅' },
     solvedLayout: [
       ['S:S', '.', 'G:S'],
@@ -299,7 +296,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 10,
     rewardCoins: 65,
     navianId: 'mori',
-    quizMode: 'from_navian',
     stationNames: { start: '森の入口駅', w1: 'どんぐり駅', goal: 'こもれび駅' },
     solvedLayout: [
       ['S:E', 'EW', 'SW', '.'],
@@ -318,8 +314,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 12,
     rewardCoins: 75,
     navianId: 'mori',
-    quizMode: 'help_navian',
-    hasGateQuiz: true,
     stationNames: { start: 'こもれび駅', w1: 'きのこ駅', goal: '湖畔ゲート駅' },
     solvedLayout: [
       ['S:S', 'ES', 'EW', 'SW'],
@@ -340,7 +334,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 12,
     rewardCoins: 80,
     navianId: 'aqua',
-    quizMode: 'from_navian',
     stationNames: { start: '湖畔駅', w1: '小島駅', w2: 'みずべ駅', goal: 'きらめき港駅' },
     solvedLayout: [
       ['S:E', 'EW~', 'W1:SW', '.'],
@@ -359,8 +352,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 14,
     rewardCoins: 95,
     navianId: 'aqua',
-    quizMode: 'help_navian',
-    hasGateQuiz: true,
     stationNames: { start: 'きらめき港駅', w1: 'うきしま駅', w2: 'さざなみ駅', goal: 'ふもと駅' },
     solvedLayout: [
       ['S:E', 'EW~', 'EW~', 'SW', '.'],
@@ -382,7 +373,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 15,
     rewardCoins: 105,
     navianId: 'rock',
-    quizMode: 'from_navian',
     stationNames: { start: 'ふもと駅', w1: 'いわかげ駅', w2: 'みはらし駅', goal: '山頂駅' },
     solvedLayout: [
       ['S:E', 'EW', 'SW', 'EW', '.'],
@@ -402,8 +392,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 16,
     rewardCoins: 115,
     navianId: 'rock',
-    quizMode: 'help_navian',
-    hasGateQuiz: true,
     stationNames: { start: '山頂駅', w1: 'くもうえ駅', w2: 'とうげ駅', goal: '砂漠の門駅' },
     solvedLayout: [
       ['S:S', 'EW', 'O', 'SW', '.'],
@@ -425,7 +413,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 16,
     rewardCoins: 120,
     navianId: 'flame',
-    quizMode: 'from_navian',
     stationNames: { start: '砂漠の門駅', w1: 'オアシス駅', w2: 'やしの木駅', goal: '太陽の駅' },
     solvedLayout: [
       ['S:E', 'EW', 'EW', 'EW', 'SW'],
@@ -445,8 +432,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 18,
     rewardCoins: 130,
     navianId: 'flame',
-    quizMode: 'help_navian',
-    hasGateQuiz: true,
     stationNames: { start: '太陽の駅', w1: 'すなだん駅', w2: 'いせき駅', goal: '白銀の境駅' },
     solvedLayout: [
       ['S:S', 'EW', 'O', 'EW', 'G:S'],
@@ -468,7 +453,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 15,
     rewardCoins: 135,
     navianId: 'snow',
-    quizMode: 'from_navian',
     stationNames: { start: '白銀の境駅', w1: 'かまくら駅', goal: 'クリスタル駅' },
     solvedLayout: [
       ['S:E', 'EW', 'P:A:W', 'SW', '.'],
@@ -488,8 +472,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 18,
     rewardCoins: 145,
     navianId: 'snow',
-    quizMode: 'help_navian',
-    hasGateQuiz: true,
     stationNames: { start: 'クリスタル駅', w1: 'こなゆき駅', w2: 'オーロラ駅', goal: '王国ゲート駅' },
     solvedLayout: [
       ['S:S', 'EW', 'O', 'SW', '.'],
@@ -511,7 +493,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 18,
     rewardCoins: 160,
     navianId: 'star',
-    quizMode: 'from_navian',
     stationNames: { start: '王国ゲート駅', w1: '城下町駅', w2: '時計台駅', w3: '星空テラス駅', goal: '王国中央駅' },
     solvedLayout: [
       ['S:E', 'W1:EW', 'SW', 'SW', '.'],
@@ -531,8 +512,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 20,
     rewardCoins: 220,
     navianId: 'hoshi',
-    quizMode: 'help_navian',
-    hasGateQuiz: true,
     stationNames: { start: '王国中央駅', w1: '大広場駅', w2: '天空トンネル駅', w3: '祝祭広場駅', goal: 'ナビアン大駅' },
     solvedLayout: [
       ['S:E', 'EW', 'W1:SW', 'EW', 'SW', '.'],
@@ -555,7 +534,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 8,
     rewardCoins: 110,
     navianId: 'clock',
-    quizMode: 'from_navian',
     stationNames: { start: 'ぜんまい駅', w1: '歯車ひろば駅', goal: 'からくり時計駅' },
     solvedLayout: [
       ['S:E', 'R:EW', 'SW', '.'],
@@ -574,8 +552,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 12,
     rewardCoins: 170,
     navianId: 'clock',
-    quizMode: 'help_navian',
-    hasGateQuiz: true,
     stationNames: { start: 'からくり時計駅', w1: 'ふりこ駅', w2: '黄金ギア駅', goal: '大時計台駅' },
     solvedLayout: [
       ['S:E', 'RL:A:EW', 'SW', 'EW', '.'],
@@ -597,7 +573,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 10,
     rewardCoins: 125,
     navianId: 'magma',
-    quizMode: 'from_navian',
     stationNames: { start: 'ふもと火山駅', w1: 'マグマ観測駅', goal: 'カルデラ駅' },
     solvedLayout: [
       ['S:E', 'EW', 'SW:A:SW', '.'],
@@ -616,8 +591,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 14,
     rewardCoins: 185,
     navianId: 'magma',
-    quizMode: 'help_navian',
-    hasGateQuiz: true,
     stationNames: { start: 'カルデラ駅', w1: '溶岩ドーム駅', w2: '火口展望駅', goal: '黒曜石ゲート駅' },
     solvedLayout: [
       ['S:E', 'SW:A:EW', 'SW', 'EW', '.'],
@@ -639,7 +612,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 12,
     rewardCoins: 145,
     navianId: 'aurora',
-    quizMode: 'from_navian',
     stationNames: { start: '星空の入口駅', w1: 'オーロラ展望駅', goal: '天の川駅' },
     solvedLayout: [
       ['S:E', 'SK:C:EW', 'SW', 'EW', '.'],
@@ -659,8 +631,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 14,
     rewardCoins: 210,
     navianId: 'aurora',
-    quizMode: 'help_navian',
-    hasGateQuiz: true,
     stationNames: { start: '天の川駅', w1: '流星ホーム駅', w2: '北極星駅', goal: '銀河ターミナル駅' },
     solvedLayout: [
       ['S:E', 'EW', 'SK:C:SW', 'P:B:E', 'SW'],
@@ -682,7 +652,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 10,
     rewardCoins: 135,
     navianId: 'pearl',
-    quizMode: 'from_navian',
     stationNames: { start: '海底入口駅', w1: '真珠ドーム駅', goal: '深海トンネル駅' },
     solvedLayout: [
       ['S:E', 'O1:E', 'PV:A:SW', '.'],
@@ -701,7 +670,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 13,
     rewardCoins: 175,
     navianId: 'pearl',
-    quizMode: 'from_navian',
     stationNames: { start: '深海トンネル駅', w1: 'サンゴ回廊駅', w2: '海流テラス駅', goal: '海底宮殿駅' },
     solvedLayout: [
       ['S:E', 'O1:E', 'SW', 'EW', '.'],
@@ -721,8 +689,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 14,
     rewardCoins: 215,
     navianId: 'pearl',
-    quizMode: 'help_navian',
-    hasGateQuiz: true,
     stationNames: { start: '海底宮殿駅', w1: 'クラゲ展望駅', w2: '深海エアロック駅', goal: '海溝ターミナル駅' },
     solvedLayout: [
       ['S:E', 'EW', 'PV:A:SW', 'NE', 'SW'],
@@ -744,7 +710,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 12,
     rewardCoins: 165,
     navianId: 'celeste',
-    quizMode: 'from_navian',
     stationNames: { start: '雲海ゲート駅', w1: '流星テラス駅', goal: '星空の空中駅' },
     solvedLayout: [
       ['S:E', 'EW', 'ST:A:SW', 'EW', '.'],
@@ -764,7 +729,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 13,
     rewardCoins: 195,
     navianId: 'celeste',
-    quizMode: 'from_navian',
     stationNames: { start: '星空の空中駅', w1: '天球ギア駅', w2: '星風デッキ駅', goal: '月光ホーム駅' },
     solvedLayout: [
       ['S:E', 'R:EW', 'O1:E', 'SW', '.'],
@@ -784,8 +748,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 14,
     rewardCoins: 240,
     navianId: 'celeste',
-    quizMode: 'help_navian',
-    hasGateQuiz: true,
     stationNames: { start: '月光ホーム駅', w1: '星雲ジャンクション', w2: '天の川ギア駅', goal: '天空グランド駅' },
     solvedLayout: [
       ['S:E', 'RL:A:EW', 'ST:A:SW', 'P:B:E', 'SW'],
@@ -808,7 +770,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 12,
     rewardCoins: 175,
     navianId: 'milky',
-    quizMode: 'from_navian',
     stationNames: { start: 'マカロン入口駅', w1: 'キャンディ広場駅', goal: 'ショートケーキ駅' },
     solvedLayout: [
       ['S:E', 'EW', 'R:SW', '.', 'SW'],
@@ -829,7 +790,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 13,
     rewardCoins: 195,
     navianId: 'milky',
-    quizMode: 'from_navian',
     stationNames: { start: 'ショートケーキ駅', w1: 'クッキー工場駅', w2: 'プリンテラス駅', goal: 'パフェ大通り駅' },
     solvedLayout: [
       ['S:E', 'RL:A:EW', 'O1:E', 'SW', '.'],
@@ -850,8 +810,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 15,
     rewardCoins: 235,
     navianId: 'milky',
-    quizMode: 'help_navian',
-    hasGateQuiz: true,
     stationNames: { start: 'パフェ大通り駅', w1: 'マシュマロ駅', w2: 'チョコレート橋駅', goal: 'ホイップ城中央駅' },
     solvedLayout: [
       ['S:E', 'EW', 'W1:SW', 'EW', 'P:A:S', '.'],
@@ -875,7 +833,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 13,
     rewardCoins: 190,
     navianId: 'relic',
-    quizMode: 'from_navian',
     stationNames: { start: '遺跡の門駅', w1: 'ヒスイ石碑駅', goal: '砂石の回廊駅' },
     solvedLayout: [
       ['S:E', 'SW:A:EW', 'SW', 'EW', '.'],
@@ -896,7 +853,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 15,
     rewardCoins: 225,
     navianId: 'relic',
-    quizMode: 'from_navian',
     stationNames: { start: '砂石の回廊駅', w1: '迷宮広場駅', w2: '古文書ドーム駅', goal: '太陽神殿入口駅' },
     solvedLayout: [
       ['S:S', 'EW', '.', 'SW', 'P:A:S', 'EW'],
@@ -918,8 +874,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 16,
     rewardCoins: 255,
     navianId: 'relic',
-    quizMode: 'help_navian',
-    hasGateQuiz: true,
     stationNames: { start: '太陽神殿入口駅', w1: '黄金祭壇駅', w2: '秘宝の間駅', goal: '古代王都中央駅' },
     solvedLayout: [
       ['S:E', 'SK:C:EW', 'SW', 'EW', 'SW', '.'],
@@ -943,7 +897,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 13,
     rewardCoins: 205,
     navianId: 'prism',
-    quizMode: 'from_navian',
     stationNames: { start: '虹のふもと駅', w1: 'しずく展望駅', goal: 'プリズム門駅' },
     solvedLayout: [
       ['S:E', 'EW', 'ST:A:SW', 'EW', '.'],
@@ -964,7 +917,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 15,
     rewardCoins: 240,
     navianId: 'prism',
-    quizMode: 'from_navian',
     stationNames: { start: 'プリズム門駅', w1: '雲のテラス駅', w2: '七色アーチ駅', goal: '光の空中駅' },
     solvedLayout: [
       ['S:E', 'R:EW', 'O1:E', 'SW', 'EW', '.'],
@@ -986,7 +938,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 16,
     rewardCoins: 270,
     navianId: 'prism',
-    quizMode: 'from_navian',
     stationNames: { start: '光の空中駅', w1: 'あかね雲駅', w2: 'そらいろ橋駅', goal: 'レインボー広場駅' },
     solvedLayout: [
       ['S:E', 'SK:C:EW', 'W1:SW', 'EW', 'SW', '.'],
@@ -1008,8 +959,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 18,
     rewardCoins: 320,
     navianId: 'prism',
-    quizMode: 'help_navian',
-    hasGateQuiz: true,
     stationNames: {
       start: 'レインボー広場駅',
       w1: '虹のアーチ駅',
@@ -1040,7 +989,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 10,
     rewardCoins: 150,
     navianId: 'lucky',
-    quizMode: 'from_navian',
     isSpecialStage: true,
     specialEventType: 'gold_roulette',
     bonusBranchCoins: 60,
@@ -1063,8 +1011,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 13,
     rewardCoins: 190,
     navianId: 'lucky',
-    quizMode: 'help_navian',
-    hasGateQuiz: true,
     isSpecialStage: true,
     specialEventType: 'gold_roulette',
     bonusBranchCoins: 80,
@@ -1090,7 +1036,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 10,
     rewardCoins: 130,
     navianId: 'hoshi',
-    quizMode: 'from_navian',
     isRandomBranchStage: true,
     bonusBranchCoins: 50,
     stationNames: { start: '分岐スタート駅', w1: 'クローバー駅', w2: 'ひだまり分岐駅', goal: 'ジャンクション駅' },
@@ -1150,7 +1095,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 12,
     rewardCoins: 165,
     navianId: 'hoshi',
-    quizMode: 'from_navian',
     isRandomBranchStage: true,
     bonusBranchCoins: 80,
     stationNames: { start: 'ポイント入口駅', w1: '分岐ホーム駅', goal: '二股ターミナル駅' },
@@ -1173,8 +1117,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 14,
     rewardCoins: 210,
     navianId: 'lucky',
-    quizMode: 'help_navian',
-    hasGateQuiz: true,
     isRandomBranchStage: true,
     isSpecialStage: true,
     specialEventType: 'gold_roulette',
@@ -1229,7 +1171,6 @@ export const STAGES: StageDef[] = [
     shuffleMoves: 12,
     rewardCoins: 180,
     navianId: 'matsuri',
-    quizMode: 'from_navian',
     isSpecialStage: true,
     specialEventType: 'festival_chest',
     bonusBranchCoins: 90,

@@ -87,8 +87,6 @@ export class CollectionController {
 
     const save = this.cb.getSave();
     const stats = computeCollectionStats(save);
-    const acc =
-      save.totalQuizAnswered > 0 ? Math.round((save.totalQuizCorrect / save.totalQuizAnswered) * 100) : 0;
 
     wrap.innerHTML = `
       <div class="story-card collection-hero-card">
@@ -97,8 +95,7 @@ export class CollectionController {
             <h2 class="section-title" style="margin:0 0 4px;">🏆 鉄道コレクション達成度</h2>
             <div class="collection-hero-sub">
               クリア駅 <strong>${stats.stagesCleared}/${stats.stagesTotal}</strong> ・
-              クイズ正解 <strong>${save.totalQuizCorrect}</strong>問（正解率 ${acc}%） ・
-              特訓クイズで 🪙+15！
+              ナビアンや列車を集めて、自分だけの鉄道を育てよう！
             </div>
           </div>
           <div class="collection-percent-badge">

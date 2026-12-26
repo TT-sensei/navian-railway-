@@ -4,12 +4,6 @@ export type PlayMode = 'normal' | 'rush';
 
 export type ScreenId = 'title' | 'world' | 'puzzle' | 'depot' | 'encyclopedia';
 
-export type Grade = 1 | 2 | 3 | 4 | 5 | 6;
-
-export type Subject = 'kokugo' | 'sansu' | 'rika' | 'shakai' | 'eigo';
-
-export type QuizMode = 'from_navian' | 'help_navian';
-
 export type TrainColorId =
   | 'classic_red'
   | 'emerald_voyage'
@@ -180,11 +174,9 @@ export interface StageDef {
   shuffleMoves: number;
   rewardCoins: number;
   navianId: string;
-  quizMode: QuizMode;
   /** ASCII/token solved layout rows; exact connections guaranteed */
   solvedLayout: string[][];
   stationNames: Record<string, string>;
-  hasGateQuiz?: boolean;
   /** Optional override for number of empty spaces (1..3) */
   emptyCount?: number;
   /** Marks a Special Event Station stage */
@@ -212,17 +204,6 @@ export interface NavianDef {
   cheerLines: string[];
 }
 
-export interface QuizQuestion {
-  id: string;
-  grade: Grade;
-  subject: Subject;
-  prompt: string;
-  choices: string[];
-  answerIndex: number;
-  hint: string;
-  explanation: string;
-}
-
 export type MissionKind =
   | 'rush_clear'
   | 'rush_streak'
@@ -230,7 +211,6 @@ export type MissionKind =
   | 'region_clear'
   | 'no_hint_clear'
   | 'fast_moves_clear'
-  | 'quiz_correct'
   | 'station_upgrade'
   | 'train_upgrade'
   | 'total_stages_clear'
@@ -316,11 +296,6 @@ export interface SaveData {
   assignedSeats: Array<string | null>; // length 6 max; active seats = trainLevel * 2
   /** Per-region station luxury level: 1=Basic, 2=Brick Luxury, 3=Golden Grand */
   stationLevels: Record<string, 1 | 2 | 3>;
-  grade: Grade;
-  subject: Subject;
-  totalQuizAnswered: number;
-  totalQuizCorrect: number;
-  missedQuestionIds: string[];
   muted: boolean;
   playMode?: PlayMode;
   missionProgress: Record<string, number>;
@@ -351,7 +326,6 @@ export interface GameHandle {
     moves: number;
     trainRunning: boolean;
     trainLevel: number;
-    quizOpen: boolean;
     celebrationOpen: boolean;
     missionsOpen: boolean;
     specialEventOpen: boolean;
