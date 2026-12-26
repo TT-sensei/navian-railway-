@@ -359,6 +359,12 @@ export interface GameHandle {
 declare global {
   interface Window {
     game?: GameHandle;
-    pillowfort?: any;
+    pillowfort?: {
+      storage?: {
+        get<T>(key: string, defaultValue?: T): Promise<T | null | undefined>;
+        set<T>(key: string, value: T): Promise<void>;
+        onAutoSave?: (getSnapshot: () => Record<string, SaveData>, options: { intervalMs: number }) => () => void;
+      };
+    };
   }
 }
