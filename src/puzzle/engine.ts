@@ -956,7 +956,7 @@ function switchBit(id: string): number {
     case 'B': return 2;
     case 'C': return 4;
     case 'M': return 8;
-    default: return 16;
+    default: return 0;
   }
 }
 

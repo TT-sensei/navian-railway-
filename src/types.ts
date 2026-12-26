@@ -380,9 +380,6 @@ export interface GameHandle {
   sim(seconds: number): void;
   pause(): void;
   resume(): void;
-  solveCurrentForDebug?: () => void;
-  addCoinsForDebug?: (amount: number) => void;
-  triggerCelebrationForDebug?: (kind: 'train_upgrade' | 'train_model' | 'station_luxury') => void;
 }
 
 declare global {

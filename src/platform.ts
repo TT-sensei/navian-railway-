@@ -6,25 +6,7 @@ const memoryFallback = new Map<string, string>();
 export const DEFAULT_SAVE: SaveData = {
   schemaVersion: 7,
   coins: 40,
-  unlockedStageIds: [
-    'meadow_1',
-    'clockwork_1',
-    'volcano_1',
-    'aurora_1',
-    'deepsea_1',
-    'skyway_1',
-    'sweets_1',
-    'ruins_1',
-    'rainbow_1',
-    'special_gold_1',
-    'special_festival_1',
-    'junction_1',
-    'junction_2',
-    'sakura_1',
-    'coral_1',
-    'bamboo_1',
-    'galaxy_1',
-  ],
+  unlockedStageIds: ['meadow_1'],
   clearedStageIds: [],
   collectedNavianIds: ['leaf'],
   trainLevel: 1,
@@ -93,31 +75,10 @@ function sanitizeSave(raw: unknown): SaveData {
     : [...DEFAULT_SAVE.assignedSeats];
   while (seats.length < 6) seats.push(null);
 
-  const defaultOpenIds = [
-    'meadow_1',
-    'clockwork_1',
-    'volcano_1',
-    'aurora_1',
-    'deepsea_1',
-    'skyway_1',
-    'sweets_1',
-    'ruins_1',
-    'rainbow_1',
-    'special_gold_1',
-    'special_festival_1',
-    'junction_1',
-    'junction_2',
-    'sakura_1',
-    'coral_1',
-    'bamboo_1',
-    'galaxy_1',
-  ];
+  const defaultOpenIds = ['meadow_1'];
   const unlockedStages = Array.isArray(obj.unlockedStageIds) && obj.unlockedStageIds.length > 0
     ? obj.unlockedStageIds.filter((s): s is string => typeof s === 'string')
     : [...defaultOpenIds];
-  for (const openId of defaultOpenIds) {
-    if (!unlockedStages.includes(openId)) unlockedStages.push(openId);
-  }
 
   const collectedNavians = Array.isArray(obj.collectedNavianIds) && obj.collectedNavianIds.length > 0
     ? obj.collectedNavianIds.filter((s): s is string => typeof s === 'string')
@@ -158,9 +119,9 @@ function sanitizeSave(raw: unknown): SaveData {
     }
   }
 
-  // Upgrade saves from schema < 4 so ドキドキモード becomes the default main mode
+  // 既存ユーザーが明示的に選んだモードは保持し、新規・旧形式データはじっくりを初期値にする
   const isV4 = typeof obj.schemaVersion === 'number' && obj.schemaVersion >= 4;
-  const playMode = isV4 ? (obj.playMode === 'normal' ? 'normal' : 'rush') : 'rush';
+  const playMode = isV4 && obj.playMode === 'rush' ? 'rush' : 'normal';
 
   return {
     ...structuredClone(DEFAULT_SAVE),

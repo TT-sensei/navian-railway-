@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="pillowfort:mobile-ready" content="portrait">
   <title>NAVIAN RAILWAY 〜ナビアン鉄道の冒険〜</title>
   <style>
@@ -3479,6 +3479,21 @@
     @media (max-width: 540px) {
       .branch-options-scroll {
         grid-template-columns: 1fr;
+      }
+    }
+
+    /* Keyboard focus and motion accessibility */
+    :where(button, [role="button"], input, select, textarea, a):focus-visible {
+      outline: 4px solid #1769aa;
+      outline-offset: 3px;
+      z-index: 10;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
