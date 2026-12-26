@@ -1698,11 +1698,6 @@ class NavianRailwayApp {
     }
 
     this.launchTrain(stage, evalRes.steps);
-      });
-      return;
-    }
-
-    this.launchTrain(stage, evalRes.steps);
   }
 
   private launchTrain(stage: StageDef, steps: ReturnType<typeof evaluateRoute>['steps']): void {
