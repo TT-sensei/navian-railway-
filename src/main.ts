@@ -2662,7 +2662,7 @@ class NavianRailwayApp {
       card.innerHTML = `
         <div class="mission-navian-col">
           <img src="${nav.sprite}" alt="${nav.name}" style="${nav.hueRotate ? `filter:hue-rotate(${nav.hueRotate}deg)` : ''}" />
-          <span class="mission-navian-name" style="background:${nav.attributeColor}">${nav.name}</span>
+          <span class="mission-navian-name" style="background:${nav.attributeColor};color:${nav.attributeColor === '#FFFFFF' ? '#5b4a2f' : '#fff'}">${nav.name}</span>
         </div>
         <div class="mission-main-col">
           <div class="mission-title-row">

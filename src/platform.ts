@@ -16,7 +16,7 @@ export const DEFAULT_SAVE: SaveData = {
   assignedSeats: ['leaf', null, null, null, null, null],
   stationLevels: {},
   muted: false,
-  playMode: 'rush',
+  playMode: 'normal',
   missionProgress: {},
   claimedMissionIds: [],
   earnedBadgeIds: [],
@@ -70,11 +70,22 @@ function sanitizeSave(raw: unknown): SaveData {
 
   const defaultOpenIds = ['meadow_1'];
   const unlockedStages = Array.isArray(obj.unlockedStageIds) && obj.unlockedStageIds.length > 0
-    ? obj.unlockedStageIds.filter((s): s is string => typeof s === 'string')
+    ? [...new Set(obj.unlockedStageIds.filter((s): s is string => typeof s === 'string'))]
     : [...defaultOpenIds];
+  // 旧版でIDが重複していた追加ステージ（deepsea_4等）を、前の駅クリア済みなら解放する
+  const clearedForMigration = Array.isArray(obj.clearedStageIds) ? obj.clearedStageIds : [];
+  for (const [prev, next] of [
+    ['deepsea_3', 'deepsea_4'],
+    ['skyway_3', 'skyway_4'],
+    ['sweets_3', 'sweets_4'],
+    ['ruins_3', 'ruins_4'],
+    ['rainbow_4', 'rainbow_5'],
+  ] as const) {
+    if (clearedForMigration.includes(prev) && !unlockedStages.includes(next)) unlockedStages.push(next);
+  }
 
   const collectedNavians = Array.isArray(obj.collectedNavianIds) && obj.collectedNavianIds.length > 0
-    ? obj.collectedNavianIds.filter((s): s is string => typeof s === 'string')
+    ? [...new Set(obj.collectedNavianIds.filter((s): s is string => typeof s === 'string'))]
     : ['leaf'];
   if (!collectedNavians.includes('leaf')) collectedNavians.unshift('leaf');
 
@@ -118,11 +129,11 @@ function sanitizeSave(raw: unknown): SaveData {
 
   return {
     ...structuredClone(DEFAULT_SAVE),
-    schemaVersion: 7,
+    schemaVersion: 8,
     coins: Number.isFinite(obj.coins) && (obj.coins as number) >= 0 ? Math.floor(obj.coins as number) : DEFAULT_SAVE.coins,
     unlockedStageIds: unlockedStages,
     clearedStageIds: Array.isArray(obj.clearedStageIds)
-      ? obj.clearedStageIds.filter((s): s is string => typeof s === 'string')
+      ? [...new Set(obj.clearedStageIds.filter((s): s is string => typeof s === 'string'))]
       : [],
     collectedNavianIds: collectedNavians,
     trainLevel,

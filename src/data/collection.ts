@@ -26,7 +26,7 @@ export const SPECIAL_BADGES: BadgeCatalogItem[] = [
     category: 'special',
     sourceTitle: '幸運のゴールド駅イベント',
     description:
-      'スペシャル駅「幸運のゴールド駅」でラッキンの幸運ルーレットに挑戦した運転士に贈られる、きらめく黄金の招待状バッジ！',
+      'スペシャル駅「幸運のゴールド駅」でクローバーマンドラゴラの幸運ルーレットに挑戦した運転士に贈られる、きらめく黄金の招待状バッジ！',
     unlockHint: 'ワールドマップの「★ 幸運のゴールド駅」をクリアしてスペシャルイベントを達成しよう！',
     navianId: 'lucky',
     unlockColor: 'lucky_starlight',
@@ -38,7 +38,7 @@ export const SPECIAL_BADGES: BadgeCatalogItem[] = [
     category: 'special',
     sourceTitle: 'お祭りランタン駅イベント',
     description:
-      'スペシャル駅「お祭りランタン駅」でマツリンの祝祭宝箱パレードを盛り上げた証のあたたかな勲章！',
+      'スペシャル駅「お祭りランタン駅」でランタンホタルの祝祭宝箱パレードを盛り上げた証のあたたかな勲章！',
     unlockHint: '東の新大陸の「★ お祭りランタン駅」をクリアしてスペシャルイベントを達成しよう！',
     navianId: 'matsuri',
     unlockColor: 'golden_festival',
@@ -75,10 +75,10 @@ export const ALL_BADGES: BadgeCatalogItem[] = [
   ...SCHEDULE_BADGES,
 ];
 
-const RARE_NAVIAN_IDS = new Set(['lucky', 'matsuri', 'hoshi']);
+const RARE_NAVIAN_BASE_IDS = ['lucky', 'matsuri', 'hoshi'];
 
 export function isRareNavian(id: string): boolean {
-  return RARE_NAVIAN_IDS.has(id);
+  return RARE_NAVIAN_BASE_IDS.some((base) => id === base || id.startsWith(`${base}_`));
 }
 
 export function getNavianUnlockHint(nav: NavianDef): string {
@@ -88,8 +88,8 @@ export function getNavianUnlockHint(nav: NavianDef): string {
   if (nav.homeRegionId === 'special_festival') {
     return 'ワールドマップ（東の新大陸）のスペシャル駅「★ お祭りランタン駅」をクリアすると出会えるよ！';
   }
-  if (nav.id === 'hoshi') {
-    return 'ナビアン王国の最終駅「7-2 グランド・ナビアン特急」またはランダム分岐駅・特別ダイヤで出会えるよ！';
+  if (nav.id.startsWith('hoshi')) {
+    return '「ランダム分岐駅」や「銀河ステーション」の駅をクリアすると出会えるよ！';
   }
   return `「${nav.homeRegionName}」の駅をクリアすると、列車に乗って仲間になってくれるよ！`;
 }

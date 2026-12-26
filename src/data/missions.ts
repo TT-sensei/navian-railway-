@@ -4,7 +4,7 @@ export const OUTING_MISSIONS: OutingMissionDef[] = [
   {
     id: 'm_leaf_outing',
     navianId: 'leaf',
-    title: 'リーフンとおでかけ！',
+    title: 'はっぱリスとおでかけ！',
     requestText: 'ぼくを列車に乗せて、どこかの駅を1回クリアしてほしいな！いっしょに旅しよう！',
     kind: 'bring_navian',
     targetNavianId: 'leaf',
@@ -152,7 +152,7 @@ export const OUTING_MISSIONS: OutingMissionDef[] = [
   {
     id: 'm_clock_crew',
     navianId: 'clock',
-    title: 'クロックンと時間旅行！',
+    title: 'スチームスプロケット・モグラと時間旅行！',
     requestText: 'ぼくを客車に乗せて、どこかの駅を1回クリアしてほしいんだ！',
     kind: 'bring_navian',
     targetNavianId: 'clock',
@@ -288,7 +288,7 @@ export const OUTING_MISSIONS: OutingMissionDef[] = [
   {
     id: 'm_milky_crew',
     navianId: 'milky',
-    title: 'ミルキーとスイーツおでかけ！',
+    title: 'キャンディコーラルナメクジとスイーツおでかけ！',
     requestText: 'わたしを客車に乗せて、どこかの駅を1回クリアしてほしいな！',
     kind: 'bring_navian',
     targetNavianId: 'milky',
@@ -303,7 +303,7 @@ export const OUTING_MISSIONS: OutingMissionDef[] = [
   {
     id: 'm_prism_crew',
     navianId: 'prism',
-    title: 'プリズンと七色の旅！',
+    title: 'プリズムテイルドレイクと七色の旅！',
     requestText: 'ぼくを客車に乗せて、どこかの駅を1回クリアしよう！虹色の思い出を作ろうね！',
     kind: 'bring_navian',
     targetNavianId: 'prism',

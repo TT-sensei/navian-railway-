@@ -204,7 +204,7 @@ export const REGIONS: RegionDef[] = [
     id: 'special_gold',
     order: 16,
     name: '★ 幸運のゴールド駅',
-    subtitle: 'レアナビアン・ラッキンの祝祭ルーレット！',
+    subtitle: 'レアナビアン・クローバーマンドラゴラの祝祭ルーレット！',
     themeColor: '#e5a93c',
     groundColor: '#f7df99',
     groundAccent: '#ecc86c',
@@ -234,7 +234,7 @@ export const REGIONS: RegionDef[] = [
     id: 'special_festival',
     order: 18,
     name: '★ お祭りランタン駅',
-    subtitle: 'マツリンと祝祭の豪華宝箱イベント！',
+    subtitle: 'ランタンホタルと祝祭の豪華宝箱イベント！',
     themeColor: '#e04c5a',
     groundColor: '#ffd4c4',
     groundAccent: '#f5b59f',
@@ -276,7 +276,7 @@ export const STAGES: StageDef[] = [
     difficultyLabel: 'はじめて 3×3',
     shuffleMoves: 8,
     rewardCoins: 55,
-    navianId: 'leaf',
+    navianId: 'leaf_evo',
     stationNames: { start: 'ひだまり駅', w1: 'そよ風駅', goal: '森の入口駅' },
     solvedLayout: [
       ['S:S', '.', 'G:S'],
@@ -313,7 +313,7 @@ export const STAGES: StageDef[] = [
     difficultyLabel: '初級 4×4',
     shuffleMoves: 12,
     rewardCoins: 75,
-    navianId: 'mori',
+    navianId: 'mori_evo',
     stationNames: { start: 'こもれび駅', w1: 'きのこ駅', goal: '湖畔ゲート駅' },
     solvedLayout: [
       ['S:S', 'ES', 'EW', 'SW'],
@@ -351,7 +351,7 @@ export const STAGES: StageDef[] = [
     difficultyLabel: '中級 5×5',
     shuffleMoves: 14,
     rewardCoins: 95,
-    navianId: 'aqua',
+    navianId: 'aqua_evo',
     stationNames: { start: 'きらめき港駅', w1: 'うきしま駅', w2: 'さざなみ駅', goal: 'ふもと駅' },
     solvedLayout: [
       ['S:E', 'EW~', 'EW~', 'SW', '.'],
@@ -391,7 +391,7 @@ export const STAGES: StageDef[] = [
     difficultyLabel: '上級 5×5',
     shuffleMoves: 16,
     rewardCoins: 115,
-    navianId: 'rock',
+    navianId: 'rock_evo',
     stationNames: { start: '山頂駅', w1: 'くもうえ駅', w2: 'とうげ駅', goal: '砂漠の門駅' },
     solvedLayout: [
       ['S:S', 'EW', 'O', 'SW', '.'],
@@ -431,7 +431,7 @@ export const STAGES: StageDef[] = [
     difficultyLabel: '上級 5×5',
     shuffleMoves: 18,
     rewardCoins: 130,
-    navianId: 'flame',
+    navianId: 'flame_evo',
     stationNames: { start: '太陽の駅', w1: 'すなだん駅', w2: 'いせき駅', goal: '白銀の境駅' },
     solvedLayout: [
       ['S:S', 'EW', 'O', 'EW', 'G:S'],
@@ -471,7 +471,7 @@ export const STAGES: StageDef[] = [
     difficultyLabel: '上級 5×5',
     shuffleMoves: 18,
     rewardCoins: 145,
-    navianId: 'snow',
+    navianId: 'snow_evo',
     stationNames: { start: 'クリスタル駅', w1: 'こなゆき駅', w2: 'オーロラ駅', goal: '王国ゲート駅' },
     solvedLayout: [
       ['S:S', 'EW', 'O', 'SW', '.'],
@@ -511,7 +511,7 @@ export const STAGES: StageDef[] = [
     difficultyLabel: '特級 6×6',
     shuffleMoves: 20,
     rewardCoins: 220,
-    navianId: 'hoshi',
+    navianId: 'star_evo',
     stationNames: { start: '王国中央駅', w1: '大広場駅', w2: '天空トンネル駅', w3: '祝祭広場駅', goal: 'ナビアン大駅' },
     solvedLayout: [
       ['S:E', 'EW', 'W1:SW', 'EW', 'SW', '.'],
@@ -551,7 +551,7 @@ export const STAGES: StageDef[] = [
     difficultyLabel: '特別 5×5',
     shuffleMoves: 12,
     rewardCoins: 170,
-    navianId: 'clock',
+    navianId: 'clock_evo',
     stationNames: { start: 'からくり時計駅', w1: 'ふりこ駅', w2: '黄金ギア駅', goal: '大時計台駅' },
     solvedLayout: [
       ['S:E', 'RL:A:EW', 'SW', 'EW', '.'],
@@ -590,7 +590,7 @@ export const STAGES: StageDef[] = [
     difficultyLabel: '特別 5×5',
     shuffleMoves: 14,
     rewardCoins: 185,
-    navianId: 'magma',
+    navianId: 'magma_evo',
     stationNames: { start: 'カルデラ駅', w1: '溶岩ドーム駅', w2: '火口展望駅', goal: '黒曜石ゲート駅' },
     solvedLayout: [
       ['S:E', 'SW:A:EW', 'SW', 'EW', '.'],
@@ -630,7 +630,7 @@ export const STAGES: StageDef[] = [
     difficultyLabel: '特級 5×5',
     shuffleMoves: 14,
     rewardCoins: 210,
-    navianId: 'aurora',
+    navianId: 'aurora_evo',
     stationNames: { start: '天の川駅', w1: '流星ホーム駅', w2: '北極星駅', goal: '銀河ターミナル駅' },
     solvedLayout: [
       ['S:E', 'EW', 'SK:C:SW', 'P:B:E', 'SW'],
@@ -669,7 +669,7 @@ export const STAGES: StageDef[] = [
     difficultyLabel: '特別 5×5',
     shuffleMoves: 13,
     rewardCoins: 175,
-    navianId: 'pearl',
+    navianId: 'pearl_evo',
     stationNames: { start: '深海トンネル駅', w1: 'サンゴ回廊駅', w2: '海流テラス駅', goal: '海底宮殿駅' },
     solvedLayout: [
       ['S:E', 'O1:E', 'SW', 'EW', '.'],
@@ -688,7 +688,7 @@ export const STAGES: StageDef[] = [
     difficultyLabel: '特級 5×5',
     shuffleMoves: 14,
     rewardCoins: 215,
-    navianId: 'pearl',
+    navianId: 'pearl_last',
     stationNames: { start: '海底宮殿駅', w1: 'クラゲ展望駅', w2: '深海エアロック駅', goal: '海溝ターミナル駅' },
     solvedLayout: [
       ['S:E', 'EW', 'PV:A:SW', 'NE', 'SW'],
@@ -728,7 +728,7 @@ export const STAGES: StageDef[] = [
     difficultyLabel: '特別 5×5',
     shuffleMoves: 13,
     rewardCoins: 195,
-    navianId: 'celeste',
+    navianId: 'celeste_evo',
     stationNames: { start: '星空の空中駅', w1: '天球ギア駅', w2: '星風デッキ駅', goal: '月光ホーム駅' },
     solvedLayout: [
       ['S:E', 'R:EW', 'O1:E', 'SW', '.'],
@@ -747,7 +747,7 @@ export const STAGES: StageDef[] = [
     difficultyLabel: '特級 5×5',
     shuffleMoves: 14,
     rewardCoins: 240,
-    navianId: 'celeste',
+    navianId: 'celeste_last',
     stationNames: { start: '月光ホーム駅', w1: '星雲ジャンクション', w2: '天の川ギア駅', goal: '天空グランド駅' },
     solvedLayout: [
       ['S:E', 'RL:A:EW', 'ST:A:SW', 'P:B:E', 'SW'],
@@ -789,7 +789,7 @@ export const STAGES: StageDef[] = [
     difficultyLabel: '特別 5×5',
     shuffleMoves: 13,
     rewardCoins: 195,
-    navianId: 'milky',
+    navianId: 'milky_evo',
     stationNames: { start: 'ショートケーキ駅', w1: 'クッキー工場駅', w2: 'プリンテラス駅', goal: 'パフェ大通り駅' },
     solvedLayout: [
       ['S:E', 'RL:A:EW', 'O1:E', 'SW', '.'],
@@ -809,7 +809,7 @@ export const STAGES: StageDef[] = [
     difficultyLabel: '特級 6×6',
     shuffleMoves: 15,
     rewardCoins: 235,
-    navianId: 'milky',
+    navianId: 'milky_last',
     stationNames: { start: 'パフェ大通り駅', w1: 'マシュマロ駅', w2: 'チョコレート橋駅', goal: 'ホイップ城中央駅' },
     solvedLayout: [
       ['S:E', 'EW', 'W1:SW', 'EW', 'P:A:S', '.'],
@@ -852,7 +852,7 @@ export const STAGES: StageDef[] = [
     difficultyLabel: '特級 6×6',
     shuffleMoves: 15,
     rewardCoins: 225,
-    navianId: 'relic',
+    navianId: 'relic_evo',
     stationNames: { start: '砂石の回廊駅', w1: '迷宮広場駅', w2: '古文書ドーム駅', goal: '太陽神殿入口駅' },
     solvedLayout: [
       ['S:S', 'EW', '.', 'SW', 'P:A:S', 'EW'],
@@ -873,7 +873,7 @@ export const STAGES: StageDef[] = [
     difficultyLabel: '特級 6×6',
     shuffleMoves: 16,
     rewardCoins: 255,
-    navianId: 'relic',
+    navianId: 'relic_last',
     stationNames: { start: '太陽神殿入口駅', w1: '黄金祭壇駅', w2: '秘宝の間駅', goal: '古代王都中央駅' },
     solvedLayout: [
       ['S:E', 'SK:C:EW', 'SW', 'EW', 'SW', '.'],
@@ -916,7 +916,7 @@ export const STAGES: StageDef[] = [
     difficultyLabel: '特級 6×6',
     shuffleMoves: 15,
     rewardCoins: 240,
-    navianId: 'prism',
+    navianId: 'prism_evo',
     stationNames: { start: 'プリズム門駅', w1: '雲のテラス駅', w2: '七色アーチ駅', goal: '光の空中駅' },
     solvedLayout: [
       ['S:E', 'R:EW', 'O1:E', 'SW', 'EW', '.'],
@@ -937,7 +937,7 @@ export const STAGES: StageDef[] = [
     difficultyLabel: '特級 6×6',
     shuffleMoves: 16,
     rewardCoins: 270,
-    navianId: 'prism',
+    navianId: 'prism_last',
     stationNames: { start: '光の空中駅', w1: 'あかね雲駅', w2: 'そらいろ橋駅', goal: 'レインボー広場駅' },
     solvedLayout: [
       ['S:E', 'SK:C:EW', 'W1:SW', 'EW', 'SW', '.'],
@@ -958,7 +958,7 @@ export const STAGES: StageDef[] = [
     difficultyLabel: '極級 7×7',
     shuffleMoves: 18,
     rewardCoins: 320,
-    navianId: 'prism',
+    navianId: 'prism_last',
     stationNames: {
       start: 'レインボー広場駅',
       w1: '虹のアーチ駅',
@@ -1010,7 +1010,7 @@ export const STAGES: StageDef[] = [
     difficultyLabel: '★スペシャル 5×5',
     shuffleMoves: 13,
     rewardCoins: 190,
-    navianId: 'lucky',
+    navianId: 'lucky_evo',
     isSpecialStage: true,
     specialEventType: 'gold_roulette',
     bonusBranchCoins: 80,
@@ -1094,7 +1094,7 @@ export const STAGES: StageDef[] = [
     difficultyLabel: '🔀分岐切替 5×5',
     shuffleMoves: 12,
     rewardCoins: 165,
-    navianId: 'hoshi',
+    navianId: 'hoshi_evo',
     isRandomBranchStage: true,
     bonusBranchCoins: 80,
     stationNames: { start: 'ポイント入口駅', w1: '分岐ホーム駅', goal: '二股ターミナル駅' },
@@ -1116,7 +1116,7 @@ export const STAGES: StageDef[] = [
     difficultyLabel: '🎲特級分岐 5×5',
     shuffleMoves: 14,
     rewardCoins: 210,
-    navianId: 'lucky',
+    navianId: 'lucky_last',
     isRandomBranchStage: true,
     isSpecialStage: true,
     specialEventType: 'gold_roulette',

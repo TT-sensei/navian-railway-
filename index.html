@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="pillowfort:mobile-ready" content="portrait">
   <title>NAVIAN RAILWAY 〜ナビアン鉄道の冒険〜</title>
+  <link rel="icon" href="https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/happa-squirrel-leafy.webp">
   <style>
     @font-face {
       font-family: 'NavianDisplay';
@@ -3505,15 +3506,15 @@
       <canvas id="title-canvas"></canvas>
       <div class="title-overlay">
         <div class="title-emblem">
-          <div class="title-badge">線路スライドパズル × 学習アドベンチャー</div>
+          <div class="title-badge">線路スライドパズル × ナビアン大冒険</div>
           <h1 class="title-main">NAVIAN RAILWAY</h1>
           <p class="title-sub">〜 ナビアン鉄道の冒険 〜</p>
           <div class="title-cast">
-            <img src="assets/sprites/navian_leaf.png" alt="リーフン">
-            <img src="assets/sprites/navian_aqua.png" alt="アクアン">
-            <img src="assets/sprites/navian_flame.png" alt="フレア">
-            <img src="assets/sprites/navian_star.png" alt="キララン">
-            <img src="assets/sprites/navian_clock.png" alt="クロックン">
+            <img src="https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/happa-squirrel-leafy.webp" alt="はっぱリス">
+            <img src="https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/mizutama-kappa.webp" alt="みずたまカッパ">
+            <img src="https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/sand-ember-newt.webp" alt="サンドエンバーイモリ">
+            <img src="https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/star-bat.webp" alt="スターバット">
+            <img src="https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/steam-sprocket-mole.webp" alt="スチームスプロケット・モグラ">
           </div>
         </div>
         <div class="title-actions">
@@ -3531,7 +3532,7 @@
           <span class="hud-pill world-title-pill">🗺️ <strong>鉄道ワールド</strong></span>
           <span class="hud-pill">🪙 <strong id="world-coins">0</strong> コイン</span>
           <span class="hud-pill">🚂 <strong id="world-train-lvl">LV.1</strong></span>
-          <span class="hud-pill">🐾 <strong id="world-navian-count">1/18</strong></span>
+          <span class="hud-pill">🐾 <strong id="world-navian-count">1/54</strong></span>
         </div>
         <div class="top-bar-right">
           <button id="btn-open-schedule" class="btn btn-primary btn-sm">⏰ 特別ダイヤ</button>
@@ -3612,7 +3613,7 @@
             </div>
           </div>
           <div class="story-card crew-cheer-row">
-            <img id="puzzle-cheer-img" src="assets/sprites/navian_leaf.png" alt="ナビアン">
+            <img id="puzzle-cheer-img" src="https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/happa-squirrel-leafy.webp" alt="ナビアン">
             <div class="crew-bubble" id="puzzle-cheer-text">
               出発の準備ができたら「出発！」を押してね！
             </div>
@@ -3666,7 +3667,7 @@
         <div class="title-badge" style="background:var(--emerald);">🎉 ステージクリア！</div>
         <h2 id="clear-title" style="margin:0;font-size:24px;color:var(--wood-dark);">駅に到着しました！</h2>
         <div id="clear-navian-box" style="display:none;flex-direction:column;align-items:center;gap:6px;background:#fff;border:3px solid var(--brass);border-radius:18px;padding:12px 18px;width:100%;">
-          <img id="clear-navian-img" src="" alt="新しい仲間" style="width:92px;height:92px;object-fit:contain;">
+          <img id="clear-navian-img" alt="新しい仲間" style="width:92px;height:92px;object-fit:contain;">
           <div id="clear-navian-name" style="font-size:18px;font-weight:800;color:var(--emerald-dark);"></div>
           <div style="font-size:13px;color:var(--ink-soft);">ナビアン図鑑に登録されました！列車基地で編成できます。</div>
         </div>
@@ -3755,9 +3756,9 @@
         <div id="special-event-badge" class="title-badge" style="background:#e59617;">★ スペシャル駅イベント！</div>
         <h2 id="special-event-title" style="margin:0;font-size:22px;color:var(--wood-dark);">幸運のゴールド・ルーレット！</h2>
         <div class="special-event-hero">
-          <img id="special-event-navian-img" src="assets/sprites/navian_lucky.png" alt="レアナビアン">
+          <img id="special-event-navian-img" src="https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/clover-mandragora.webp" alt="レアナビアン">
           <div>
-            <div id="special-event-navian-name" style="font-size:14px;font-weight:900;color:var(--wood-dark);">★ ラッキン</div>
+            <div id="special-event-navian-name" style="font-size:14px;font-weight:900;color:var(--wood-dark);">★ クローバーマンドラゴラ</div>
             <p id="special-event-dialogue" style="margin:4px 0 0;font-size:13px;font-weight:700;color:var(--ink-soft);line-height:1.4;">
               スペシャル駅へようこそ！宝箱を1つえらんで、豪華なごほうびをゲットしよう！
             </p>

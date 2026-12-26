@@ -215,7 +215,7 @@ export class CollectionController {
         <img src="${nav.sprite}" alt="${collected ? nav.name : '？？？'}" style="${
           collected && nav.hueRotate ? `filter:hue-rotate(${nav.hueRotate}deg)` : ''
         }" />
-        <span class="attr-tag" style="background:${collected ? nav.attributeColor : '#7a7a7a'}">
+        <span class="attr-tag" style="background:${collected ? nav.attributeColor : '#7a7a7a'};color:${collected && nav.attributeColor === '#FFFFFF' ? '#5b4a2f' : '#fff'}">
           ${collected ? `${nav.attribute}属性 ・ ${nav.roleTitle}` : '未発見のナビアン'}
         </span>
         <div class="navian-card-name">${collected ? nav.name : '？？？'}</div>
@@ -520,7 +520,7 @@ export class CollectionController {
       </div>
       <div class="detail-pill-row">
         ${rare ? '<span class="col-mini-badge rare">★ レアナビアン</span>' : ''}
-        <span class="attr-tag" style="background:${collected ? nav.attributeColor : '#7a7a7a'}">
+        <span class="attr-tag" style="background:${collected ? nav.attributeColor : '#7a7a7a'};color:${collected && nav.attributeColor === '#FFFFFF' ? '#5b4a2f' : '#fff'}">
           ${collected ? `${nav.attribute}属性 ・ ${nav.roleTitle}` : '未発見のナビアン'}
         </span>
         ${riding ? '<span class="col-mini-badge riding">🚂 いま乗車中</span>' : ''}

@@ -179,24 +179,6 @@ export class PuzzleRenderer {
       'assets/sprites/obstacle_rock.png',
       'assets/sprites/obstacle_crystal.png',
       'assets/backgrounds/board_terrain_tile.png',
-      'assets/sprites/navian_leaf.png',
-      'assets/sprites/navian_mori.png',
-      'assets/sprites/navian_aqua.png',
-      'assets/sprites/navian_flame.png',
-      'assets/sprites/navian_rock.png',
-      'assets/sprites/navian_snow.png',
-      'assets/sprites/navian_star.png',
-      'assets/sprites/navian_hoshi.png',
-      'assets/sprites/navian_clock.png',
-      'assets/sprites/navian_magma.png',
-      'assets/sprites/navian_aurora.png',
-      'assets/sprites/navian_pearl.png',
-      'assets/sprites/navian_celeste.png',
-      'assets/sprites/navian_milky.png',
-      'assets/sprites/navian_relic.png',
-      'assets/sprites/navian_prism.png',
-      'assets/sprites/navian_lucky.png',
-      'assets/sprites/navian_matsuri.png',
     ];
     for (const p of paths) {
       const img = new Image();
@@ -211,7 +193,14 @@ export class PuzzleRenderer {
    * Works reliably on all browsers including mobile Safari/WebKit where ctx.filter may be ignored.
    */
   private getDrawableSprite(path: string, hueDeg = 0): HTMLImageElement | HTMLCanvasElement | null {
-    const img = this.images.get(path);
+    let img = this.images.get(path);
+    if (!img) {
+      // ナビアン画像（54体）は必要なときに読み込む（初期表示を軽くする）
+      img = new Image();
+      img.decoding = 'async';
+      img.src = path;
+      this.images.set(path, img);
+    }
     if (!img || !img.complete || img.naturalWidth <= 0) return null;
     const normHue = ((hueDeg % 360) + 360) % 360;
     if (normHue === 0) return img;
