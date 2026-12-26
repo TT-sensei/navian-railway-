@@ -101,9 +101,10 @@ class NavianRailwayApp {
   private lastVariantIdByStage = new Map<string, string>();
   private specialEventBonusEarned = 0;
   private encReturnScreen: 'title' | 'world' | 'depot' = 'world';
+  private clearFlowTimer: number | null = null;
 
-  // Rush Mode (ドキドキモード) state — primary default mode
-  private playMode: PlayMode = 'rush';
+  // じっくりモードを初期設定にし、ドキドキモードは選択式にする
+  private playMode: PlayMode = 'normal';
   private playModeTouched = false;
   private rushPhase: 'idle' | 'countdown' | 'running' | 'derailed' | 'cleared' = 'idle';
   private rushTimer = 0;
@@ -299,30 +300,6 @@ class NavianRailwayApp {
       },
       resume: () => {
         this.paused = false;
-      },
-      solveCurrentForDebug: () => {
-        if (this.currentStage) {
-          const varId = this.board?.activeVariantId;
-          this.board = buildSolvedBoard(this.currentStage, this.playMode, varId);
-          this.gateQuizCleared = true;
-          this.refreshPuzzleHUD();
-        }
-      },
-      addCoinsForDebug: (amount: number) => {
-        this.save.coins += amount;
-        this.saveNow();
-        this.refreshWorldUI();
-        if (this.currentScreen === 'depot') this.renderDepotScreen();
-        this.syncGameHandle();
-      },
-      triggerCelebrationForDebug: (kind: 'train_upgrade' | 'train_model' | 'station_luxury') => {
-        if (kind === 'train_upgrade') {
-          this.showTrainUpgradeCelebration(1, 2);
-        } else if (kind === 'train_model') {
-          this.showTrainModelCelebration(3, getTrainColor(this.save.equippedColor), false);
-        } else {
-          this.showStationLuxuryCelebration(this.selectedRegionId, 1, 2, true);
-        }
       },
     };
   }
@@ -2081,7 +2058,11 @@ class NavianRailwayApp {
       }
     };
 
-    setTimeout(() => {
+    if (this.clearFlowTimer !== null) window.clearTimeout(this.clearFlowTimer);
+    this.clearFlowTimer = window.setTimeout(() => {
+      this.clearFlowTimer = null;
+      // 画面遷移・別ステージ開始後に古いクリア演出を開かない
+      if (this.currentScreen !== 'puzzle' || this.currentStage?.id !== stage.id) return;
       if (shouldTriggerSpecialEvent) {
         this.openSpecialEventModal(stage, runPostSpecialFlow);
       } else {
@@ -2287,7 +2268,17 @@ class NavianRailwayApp {
     navianId: string,
     onSolved: () => void
   ): void {
-    this.activeQuiz = { question, mode, navianId, solved: false, onSolved };
+    const shuffledChoices = [...question.choices];
+    for (let i = shuffledChoices.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffledChoices[i], shuffledChoices[j]] = [shuffledChoices[j], shuffledChoices[i]];
+    }
+    const shuffledQuestion: QuizQuestion = {
+      ...question,
+      choices: shuffledChoices,
+      answerIndex: shuffledChoices.indexOf(question.choices[question.answerIndex]),
+    };
+    this.activeQuiz = { question: shuffledQuestion, mode, navianId, solved: false, onSolved };
     this.syncGameHandle();
 
     const nav = getNavianById(navianId);
@@ -2320,7 +2311,7 @@ class NavianRailwayApp {
     contBtn.style.display = 'none';
 
     choicesWrap.innerHTML = '';
-    question.choices.forEach((choiceText, idx) => {
+    shuffledQuestion.choices.forEach((choiceText, idx) => {
       const btn = document.createElement('button');
       btn.className = 'btn quiz-choice-btn';
       btn.textContent = choiceText;
