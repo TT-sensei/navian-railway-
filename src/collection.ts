@@ -8,7 +8,19 @@ import {
   isRareNavian,
 } from './data/collection';
 import { getMissionById, getMissionProgress } from './data/missions';
-import { getNavianById, getStationSprite, getTrainColor, NAVIANS, TRAIN_COLORS, TRAIN_LEVELS, TrainColorTheme } from './data/navians';
+import {
+  getNavianById,
+  getNavianForm,
+  getStationSprite,
+  getTrainColor,
+  NAVIAN_ATTRIBUTES,
+  NAVIAN_FORM_LABELS,
+  NAVIANS,
+  NavianForm,
+  TRAIN_COLORS,
+  TRAIN_LEVELS,
+  TrainColorTheme,
+} from './data/navians';
 import { getRegionById, getStagesByRegion, REGIONS } from './data/stages';
 import { NavianDef, SaveData, TrainColorId } from './types';
 
@@ -38,6 +50,8 @@ const STATION_RANK_LABELS: Record<1 | 2 | 3, { stars: string; label: string }> =
 export class CollectionController {
   private mainTab: CollectionMainTab = 'navian';
   private navianFilter: NavianFilter = 'all';
+  private attrFilter: string = 'all';
+  private formFilter: NavianForm | 'all' = 'all';
   private railwayFilter: RailwaySubFilter = 'all';
   private detailOpen = false;
   private cb: CollectionCallbacks;
@@ -177,11 +191,71 @@ export class CollectionController {
     }
     container.appendChild(filterBar);
 
+    // 属性・形態の絞り込み（54体から探しやすく）
+    const subFilterBar = document.createElement('div');
+    subFilterBar.className = 'collection-filter-bar collection-subfilter-bar';
+
+    const attrLabel = document.createElement('span');
+    attrLabel.className = 'collection-filter-label';
+    attrLabel.textContent = '属性';
+    subFilterBar.appendChild(attrLabel);
+
+    const attrAllBtn = document.createElement('button');
+    attrAllBtn.className = `collection-filter-pill${this.attrFilter === 'all' ? ' active' : ''}`;
+    attrAllBtn.dataset.attr = 'all';
+    attrAllBtn.textContent = 'すべて';
+    attrAllBtn.addEventListener('click', () => {
+      sound.playClick();
+      this.attrFilter = 'all';
+      this.render();
+    });
+    subFilterBar.appendChild(attrAllBtn);
+
+    for (const attr of NAVIAN_ATTRIBUTES) {
+      const btn = document.createElement('button');
+      btn.className = `collection-filter-pill${this.attrFilter === attr.name ? ' active' : ''}`;
+      btn.dataset.attr = attr.name;
+      btn.innerHTML = `<span class="attr-dot" style="background:${attr.color}"></span>${attr.name}`;
+      btn.addEventListener('click', () => {
+        sound.playClick();
+        this.attrFilter = attr.name;
+        this.render();
+      });
+      subFilterBar.appendChild(btn);
+    }
+
+    const formLabel = document.createElement('span');
+    formLabel.className = 'collection-filter-label';
+    formLabel.textContent = 'すがた';
+    subFilterBar.appendChild(formLabel);
+
+    const formOptions: Array<{ id: NavianForm | 'all'; label: string }> = [
+      { id: 'all', label: 'すべて' },
+      { id: 'base', label: NAVIAN_FORM_LABELS.base },
+      { id: 'evo', label: NAVIAN_FORM_LABELS.evo },
+      { id: 'last', label: NAVIAN_FORM_LABELS.last },
+    ];
+    for (const opt of formOptions) {
+      const btn = document.createElement('button');
+      btn.className = `collection-filter-pill${this.formFilter === opt.id ? ' active' : ''}`;
+      btn.dataset.form = opt.id;
+      btn.textContent = opt.label;
+      btn.addEventListener('click', () => {
+        sound.playClick();
+        this.formFilter = opt.id;
+        this.render();
+      });
+      subFilterBar.appendChild(btn);
+    }
+    container.appendChild(subFilterBar);
+
     const filtered = NAVIANS.filter((nav) => {
       const owned = save.collectedNavianIds.includes(nav.id);
-      if (this.navianFilter === 'owned') return owned;
-      if (this.navianFilter === 'locked') return !owned;
-      if (this.navianFilter === 'rare') return isRareNavian(nav.id);
+      if (this.navianFilter === 'owned' && !owned) return false;
+      if (this.navianFilter === 'locked' && owned) return false;
+      if (this.navianFilter === 'rare' && !isRareNavian(nav.id)) return false;
+      if (this.attrFilter !== 'all' && nav.attribute !== this.attrFilter) return false;
+      if (this.formFilter !== 'all' && getNavianForm(nav.id) !== this.formFilter) return false;
       return true;
     });
 
@@ -189,9 +263,9 @@ export class CollectionController {
       const empty = document.createElement('div');
       empty.className = 'story-card collection-empty-msg';
       empty.textContent =
-        this.navianFilter === 'locked'
+        this.navianFilter === 'locked' && this.attrFilter === 'all' && this.formFilter === 'all'
           ? '🎉 すべてのナビアンと出会いました！コンプリートおめでとう！'
-          : '該当するナビアンがまだいません。';
+          : 'この絞り込みに合うナビアンはいません。フィルタを変えてみてね。';
       container.appendChild(empty);
       return;
     }
@@ -212,7 +286,7 @@ export class CollectionController {
           ${rare ? '<span class="col-mini-badge rare">★ レア</span>' : ''}
           ${riding ? '<span class="col-mini-badge riding">🚂 乗車中</span>' : ''}
         </div>
-        <img src="${nav.sprite}" alt="${collected ? nav.name : '？？？'}" style="${
+        <img src="${nav.sprite}" alt="${collected ? nav.name : '？？？'}" loading="lazy" decoding="async" style="${
           collected && nav.hueRotate ? `filter:hue-rotate(${nav.hueRotate}deg)` : ''
         }" />
         <span class="attr-tag" style="background:${collected ? nav.attributeColor : '#7a7a7a'};color:${collected && nav.attributeColor === '#FFFFFF' ? '#5b4a2f' : '#fff'}">
@@ -450,7 +524,7 @@ export class CollectionController {
         reg.isSpecialRegion ? ' special' : ''
       }`;
       item.innerHTML = `
-        <img class="station-record-img" src="${sprite}" alt="${reg.name}" />
+        <img class="station-record-img" src="${sprite}" alt="${reg.name}" loading="lazy" decoding="async" />
         <div class="station-record-body">
           <div class="station-record-name">${reg.name}</div>
           <div class="station-record-rank">
@@ -458,7 +532,7 @@ export class CollectionController {
           </div>
           <div class="station-record-meta">
             <span>クリア ${clearedNum}/${stages.length}駅</span>
-            <span class="station-record-nav"><img src="${nav.sprite}" alt="${nav.name}" /> ${nav.name}</span>
+            <span class="station-record-nav"><img src="${nav.sprite}" alt="${nav.name}" loading="lazy" decoding="async" /> ${nav.name}</span>
           </div>
         </div>
       `;

@@ -1,6 +1,6 @@
 import { sound } from './audio';
 
-export type CelebrationKind = 'train_upgrade' | 'train_model' | 'station_luxury';
+export type CelebrationKind = 'train_upgrade' | 'train_model' | 'station_luxury' | 'navian_evolution';
 
 export interface CelebrationPayload {
   kind: CelebrationKind;
@@ -122,8 +122,14 @@ export class CelebrationOverlay {
     const stage = document.getElementById('celebration-stage')!;
     const highlightsWrap = document.getElementById('celebration-highlights')!;
 
-    card.classList.remove('theme-train', 'theme-station');
-    card.classList.add(payload.kind === 'station_luxury' ? 'theme-station' : 'theme-train');
+    card.classList.remove('theme-train', 'theme-station', 'theme-evolution');
+    card.classList.add(
+      payload.kind === 'station_luxury'
+        ? 'theme-station'
+        : payload.kind === 'navian_evolution'
+          ? 'theme-evolution'
+          : 'theme-train'
+    );
 
     badge.textContent = payload.badgeText;
     headline.textContent = payload.headline;
@@ -161,13 +167,15 @@ export class CelebrationOverlay {
     this.spawnCenterBurst(46, payload.kind === 'station_luxury');
     if (payload.kind === 'station_luxury') {
       sound.playStationFanfare();
+    } else if (payload.kind === 'navian_evolution') {
+      sound.playEvolution();
     } else {
       sound.playTrainFanfare();
     }
   }
 
   private buildAfterStageHtml(payload: CelebrationPayload): string {
-    const isTrain = payload.kind !== 'station_luxury';
+    const isTrain = payload.kind === 'train_upgrade' || payload.kind === 'train_model';
     const filterCss = payload.afterFilter ? `filter:${payload.afterFilter};` : '';
     let consistHtml = '';
     if (isTrain && payload.carSprite && payload.carCount && payload.carCount > 0) {

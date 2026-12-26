@@ -134,6 +134,17 @@ class SoundManager {
     });
   }
 
+  public playEvolution(): void {
+    // Rising sparkle arpeggio into a bright reveal chord (muted setting respected in tone())
+    const notes = [659.25, 783.99, 987.77, 1174.66, 1318.5, 1567.98];
+    notes.forEach((n, i) => {
+      this.tone(n, 0.16, 'sine', 0.13, i * 0.09);
+    });
+    this.tone(1046.5, 0.5, 'triangle', 0.16, 0.58);
+    this.tone(1567.98, 0.42, 'sine', 0.11, 0.58);
+    this.tone(2093.0, 0.34, 'sine', 0.08, 0.72);
+  }
+
   public playGearRotate(): void {
     // Crisp clockwork brass gear click-whir
     this.tone(420, 0.05, 'square', 0.07, 0, 560);

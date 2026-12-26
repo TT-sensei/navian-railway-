@@ -9,7 +9,19 @@ import {
   isMissionClaimed,
   OUTING_MISSIONS,
 } from './data/missions';
-import { getNavianById, getStationSprite, getTrainColor, NAVIANS, TRAIN_COLORS, TRAIN_LEVELS } from './data/navians';
+import {
+  getNavianById,
+  getNavianForm,
+  getPrevFormId,
+  getStationSprite,
+  getTrainColor,
+  NAVIAN_ATTRIBUTES,
+  NAVIAN_FORM_LABELS,
+  NAVIANS,
+  NavianForm,
+  TRAIN_COLORS,
+  TRAIN_LEVELS,
+} from './data/navians';
 import { getNextStageId, getRegionById, getRegionZone, getStageById, getStagesByRegion, REGIONS, STAGES } from './data/stages';
 import {
   getBranchOptionById,
@@ -55,6 +67,32 @@ import {
   TrainColorId,
 } from './types';
 
+// スマホ幅のワールドマップ用・短い地域名（ラベルの重なり・はみ出し防止）
+const REGION_SHORT_NAMES: Record<string, string> = {
+  meadow: '草原',
+  forest: '森',
+  lake: '湖',
+  mountain: '山',
+  desert: '砂漠',
+  snow: '雪の大地',
+  kingdom: '王国',
+  clockwork: '時計台',
+  volcano: '火山',
+  aurora: 'オーロラ',
+  deepsea: '深海',
+  skyway: '空中駅',
+  sweets: 'お菓子',
+  ruins: '遺跡',
+  rainbow: '虹',
+  special_gold: 'ゴールド駅',
+  junction: '分岐駅',
+  special_festival: 'お祭り駅',
+  sakura: 'さくら',
+  coral: 'サンゴ海岸',
+  bamboo: '竹林温泉',
+  galaxy: '銀河',
+};
+
 const STATION_RANK_INFO: Record<1 | 2 | 3, { stars: string; label: string; upgradeCost: number; desc: string }> = {
   1: {
     stars: '★☆☆',
@@ -85,6 +123,8 @@ class NavianRailwayApp {
   private moves = 0;
   private hintsUsed = 0;
   private selectedSeatIndex: number | null = null;
+  private crewAttrFilter: string = 'all';
+  private crewFormFilter: NavianForm | 'all' = 'all';
   private missionsOpen = false;
   private missionsTab: 'list' | 'badges' = 'list';
   private missionToastTimer: number | null = null;
@@ -962,6 +1002,8 @@ class NavianRailwayApp {
         }`;
         btn.style.left = `${reg.mapX * 100}%`;
         btn.style.top = `${reg.mapY * 100}%`;
+        btn.title = reg.name;
+        btn.setAttribute('aria-label', reg.name);
         const crownIcon = reg.isSpecialRegion ? '👑' : reg.isBranchRegion ? '🔀' : stLevel === 3 ? '👑' : stLevel === 2 ? '✨' : '';
         const miniStationIcon = reg.isSpecialRegion
           ? 'assets/sprites/station_special.png'
@@ -976,7 +1018,7 @@ class NavianRailwayApp {
             }" />
           </div>
           ${miniStationIcon ? `<img class="region-pin-station-icon" src="${miniStationIcon}" alt="" aria-hidden="true" />` : ''}
-          <span class="region-pin-label">${
+          <span class="region-pin-label"><span class="pin-label-full">${
             reg.isSpecialRegion
               ? '✨ '
               : reg.isBranchRegion
@@ -988,7 +1030,9 @@ class NavianRailwayApp {
                     : !unlocked
                       ? '🔒 '
                       : ''
-          }${reg.name}</span>
+          }${reg.name}</span><span class="pin-label-short">${cleared ? '★ ' : !unlocked ? '🔒 ' : ''}${
+            REGION_SHORT_NAMES[reg.id] ?? reg.name
+          }</span></span>
         `;
         btn.addEventListener('click', () => {
           sound.playClick();
@@ -1962,6 +2006,15 @@ class NavianRailwayApp {
       modal?.classList.add('open');
     };
 
+    const runEvolutionThenClear = () => {
+      // 進化形を新しく入手したときだけ、進化前→進化後の専用演出を挟む
+      if (newlyCollected && getNavianForm(stage.navianId) !== 'base') {
+        this.showNavianEvolutionCelebration(stage.navianId, openClearModal);
+      } else {
+        openClearModal();
+      }
+    };
+
     const runPostSpecialFlow = () => {
       if (areaMilestoneStationLvl) {
         this.showStationLuxuryCelebration(
@@ -1969,10 +2022,10 @@ class NavianRailwayApp {
           prevStationLvl,
           areaMilestoneStationLvl,
           true,
-          openClearModal
+          runEvolutionThenClear
         );
       } else {
-        openClearModal();
+        runEvolutionThenClear();
       }
     };
 
@@ -2230,6 +2283,7 @@ class NavianRailwayApp {
         <h3 class="section-title">🐾 乗せるナビアンをえらぶ（座席 ${
           this.selectedSeatIndex !== null ? `#${this.selectedSeatIndex + 1} を選択中` : 'をタップして選択'
         }）</h3>
+        <div class="collection-filter-bar collection-subfilter-bar" id="depot-crew-filters"></div>
         <div class="color-swatch-row" id="depot-crew-picker"></div>
       </div>
     `;
@@ -2334,15 +2388,73 @@ class NavianRailwayApp {
       colorRow.appendChild(b);
     }
 
-    // Bind crew picker
+    // Crew filter (attribute / form) — 54体から探しやすく
+    const crewFilters = wrap.querySelector('#depot-crew-filters')!;
+    const addCrewFilterLabel = (text: string) => {
+      const label = document.createElement('span');
+      label.className = 'collection-filter-label';
+      label.textContent = text;
+      crewFilters.appendChild(label);
+    };
+    addCrewFilterLabel('属性');
+    const crewAttrOptions = [{ name: 'all', color: '' }, ...NAVIAN_ATTRIBUTES];
+    for (const attr of crewAttrOptions) {
+      const btn = document.createElement('button');
+      btn.className = `collection-filter-pill${this.crewAttrFilter === attr.name ? ' active' : ''}`;
+      btn.dataset.crewAttr = attr.name;
+      btn.innerHTML =
+        attr.name === 'all'
+          ? 'すべて'
+          : `<span class="attr-dot" style="background:${attr.color}"></span>${attr.name}`;
+      btn.addEventListener('click', () => {
+        sound.playClick();
+        this.crewAttrFilter = attr.name;
+        this.renderDepotScreen();
+      });
+      crewFilters.appendChild(btn);
+    }
+    addCrewFilterLabel('すがた');
+    const crewFormOptions: Array<{ id: NavianForm | 'all'; label: string }> = [
+      { id: 'all', label: 'すべて' },
+      { id: 'base', label: NAVIAN_FORM_LABELS.base },
+      { id: 'evo', label: NAVIAN_FORM_LABELS.evo },
+      { id: 'last', label: NAVIAN_FORM_LABELS.last },
+    ];
+    for (const opt of crewFormOptions) {
+      const btn = document.createElement('button');
+      btn.className = `collection-filter-pill${this.crewFormFilter === opt.id ? ' active' : ''}`;
+      btn.dataset.crewForm = opt.id;
+      btn.textContent = opt.label;
+      btn.addEventListener('click', () => {
+        sound.playClick();
+        this.crewFormFilter = opt.id;
+        this.renderDepotScreen();
+      });
+      crewFilters.appendChild(btn);
+    }
+
+    // Bind crew picker (owned only, filtered)
     const crewRow = wrap.querySelector('#depot-crew-picker')!;
-    for (const navId of this.save.collectedNavianIds) {
+    const crewCandidates = this.save.collectedNavianIds.filter((navId) => {
       const nav = getNavianById(navId);
+      if (this.crewAttrFilter !== 'all' && nav.attribute !== this.crewAttrFilter) return false;
+      if (this.crewFormFilter !== 'all' && getNavianForm(navId) !== this.crewFormFilter) return false;
+      return true;
+    });
+    if (crewCandidates.length === 0) {
+      const empty = document.createElement('span');
+      empty.style.cssText = 'font-size:13px;font-weight:800;color:var(--ink-soft);padding:8px 4px;';
+      empty.textContent = 'この絞り込みに合う仲間はいません。フィルタを変えてみてね。';
+      crewRow.appendChild(empty);
+    }
+    for (const navId of crewCandidates) {
+      const nav = getNavianById(navId);
+      const riding = this.save.assignedSeats.includes(navId);
       const b = document.createElement('button');
-      b.className = 'swatch-btn';
-      b.innerHTML = `<img src="${nav.sprite}" alt="${nav.name}" style="width:28px;height:28px;object-fit:contain;${
+      b.className = `swatch-btn${riding ? ' equipped' : ''}`;
+      b.innerHTML = `<img src="${nav.sprite}" alt="${nav.name}" loading="lazy" decoding="async" style="width:28px;height:28px;object-fit:contain;${
         nav.hueRotate ? `filter:hue-rotate(${nav.hueRotate}deg)` : ''
-      }" /> ${nav.name}`;
+      }" /> ${nav.name}${riding ? ' ✓乗車中' : ''}`;
       b.addEventListener('click', () => {
         const seatIdx = this.selectedSeatIndex ?? 0;
         // Remove from any other seat so each Navian rides in one seat
@@ -2431,6 +2543,35 @@ class NavianRailwayApp {
       ],
       fireworks: false,
       onClose: () => this.syncGameHandle(),
+    });
+    this.syncGameHandle();
+  }
+
+  private showNavianEvolutionCelebration(navianId: string, onClose?: () => void): void {
+    const nav = getNavianById(navianId);
+    const prevId = getPrevFormId(navianId);
+    const prev = prevId ? getNavianById(prevId) : null;
+    const form = getNavianForm(navianId);
+    const isLast = form === 'last';
+
+    this.celebration.show({
+      kind: 'navian_evolution',
+      badgeText: isLast ? '👑 ラスエボに進化！' : '✨ エボルに進化！',
+      headline: prev ? `「${prev.name}」が進化した！` : '進化した！',
+      subheadline: `「${nav.name}」が仲間になったよ！`,
+      description: nav.bio,
+      beforeSprite: prev?.sprite,
+      afterSprite: nav.sprite,
+      highlights: [
+        `${nav.attribute}属性 ・ ${NAVIAN_FORM_LABELS[form]}`,
+        `🎖️ ${nav.roleTitle}`,
+        `🐾 図鑑 ${this.save.collectedNavianIds.length}/${NAVIANS.length}体`,
+      ],
+      fireworks: isLast,
+      onClose: () => {
+        this.syncGameHandle();
+        onClose?.();
+      },
     });
     this.syncGameHandle();
   }

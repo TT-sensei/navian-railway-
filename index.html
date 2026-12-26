@@ -439,6 +439,9 @@
       white-space: nowrap;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
     }
+    .pin-label-short {
+      display: none;
+    }
 
     /* Region Stage Drawer (docked side panel, zero map overlap) */
     .region-drawer {
@@ -1131,8 +1134,20 @@
         height: 26px;
       }
       .region-pin-label {
-        font-size: 9.5px;
-        padding: 1px 5px;
+        font-size: 10px;
+        padding: 1px 6px;
+        border-width: 1.5px;
+        border-radius: 8px;
+      }
+      .pin-label-full {
+        display: none;
+      }
+      .pin-label-short {
+        display: inline;
+      }
+      .region-pin-crown {
+        font-size: 13px;
+        top: -10px;
       }
       .region-pin-station-icon {
         width: 22px;
@@ -1266,6 +1281,12 @@
       .region-pin-label {
         font-size: 10px;
         padding: 1px 5px;
+      }
+      .pin-label-full {
+        display: none;
+      }
+      .pin-label-short {
+        display: inline;
       }
 
       /* Puzzle Stage Landscape: side-by-side maximizing board height */
@@ -1560,6 +1581,17 @@
     }
     .celebration-card.theme-station .celeb-sub {
       color: #9a4b00;
+    }
+    .celebration-card.theme-evolution {
+      background: linear-gradient(180deg, #fffdf2 0%, #d9f7e3 100%);
+      border-color: #1c7d50;
+      box-shadow: 0 0 0 5px rgba(120, 230, 170, 0.75), 0 0 40px rgba(80, 220, 150, 0.5), 0 10px 0 #14532d;
+    }
+    .celebration-card.theme-evolution .celeb-badge {
+      background: linear-gradient(180deg, #34c759 0%, #1c7d50 100%);
+    }
+    .celebration-card.theme-evolution .celeb-sub {
+      color: #14663f;
     }
     .celeb-stage {
       position: relative;
@@ -2616,6 +2648,28 @@
       background: var(--wood-dark);
       color: #fff6dc;
       box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+    }
+    .collection-subfilter-bar {
+      align-items: center;
+      margin-top: -4px;
+    }
+    .collection-filter-label {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--wood-mid);
+      margin: 0 2px 0 6px;
+    }
+    .collection-filter-label:first-child {
+      margin-left: 0;
+    }
+    .collection-filter-pill .attr-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--wood-dark);
+      margin-right: 5px;
+      vertical-align: -1px;
     }
     .collection-empty-msg {
       text-align: center;

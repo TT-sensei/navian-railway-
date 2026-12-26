@@ -657,6 +657,43 @@ export function getNavianById(id: string): NavianDef {
   return NAVIANS.find((n) => n.id === id) ?? NAVIANS[0];
 }
 
+// 進化形態（通常 / エボル / ラスエボ）。IDの接尾辞で判定する。
+export type NavianForm = 'base' | 'evo' | 'last';
+
+export const NAVIAN_FORM_LABELS: Record<NavianForm, string> = {
+  base: '通常',
+  evo: 'エボル',
+  last: 'ラスエボ',
+};
+
+export function getNavianForm(id: string): NavianForm {
+  if (id.endsWith('_last')) return 'last';
+  if (id.endsWith('_evo')) return 'evo';
+  return 'base';
+}
+
+export function getNavianBaseId(id: string): string {
+  return id.replace(/_(evo|last)$/, '');
+}
+
+/** 進化前の形態のID。通常形態は null。 */
+export function getPrevFormId(id: string): string | null {
+  const form = getNavianForm(id);
+  if (form === 'evo') return getNavianBaseId(id);
+  if (form === 'last') return `${getNavianBaseId(id)}_evo`;
+  return null;
+}
+
+// 公式の6属性（絞り込み用。色は公式属性色）
+export const NAVIAN_ATTRIBUTES: Array<{ name: string; color: string }> = [
+  { name: '火', color: '#EF553F' },
+  { name: '草', color: '#48A85B' },
+  { name: '水', color: '#3999E8' },
+  { name: '風', color: '#FFFFFF' },
+  { name: '光', color: '#E5B83E' },
+  { name: '闇', color: '#493568' },
+];
+
 export interface TrainLevelInfo {
   level: 1 | 2 | 3;
   name: string;
