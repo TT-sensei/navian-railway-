@@ -359,5 +359,6 @@ export interface GameHandle {
 declare global {
   interface Window {
     game?: GameHandle;
+    pillowfort?: any;
   }
 }
