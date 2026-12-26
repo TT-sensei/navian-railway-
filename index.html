@@ -131,7 +131,7 @@
     }
     .btn-sm {
       padding: 6px 12px;
-      min-height: 38px;
+      min-height: 44px;
       font-size: 14px;
       border-radius: 12px;
     }
@@ -1101,10 +1101,10 @@
         padding: 3px 8px;
       }
       .top-bar .btn-sm {
-        min-height: 34px;
-        min-width: 34px;
+        min-height: 40px;
+        min-width: 40px;
         padding: 4px 6px;
-        font-size: 11px;
+        font-size: 12px;
         gap: 3px;
       }
       #screen-puzzle .top-bar .mode-toggle-wrap {
@@ -1113,8 +1113,8 @@
       }
       #screen-puzzle .top-bar .mode-toggle-btn {
         padding: 3px 6px;
-        min-height: 28px;
-        font-size: 11px;
+        min-height: 36px;
+        font-size: 12px;
       }
       .world-title-pill {
         display: none;
@@ -1769,7 +1769,7 @@
       border: none;
       border-radius: 10px;
       padding: 6px 10px;
-      min-height: 36px;
+      min-height: 44px;
       font-family: var(--font-body);
       font-size: 13px;
       font-weight: 900;
@@ -1781,7 +1781,7 @@
     }
     .top-bar .mode-toggle-btn {
       color: #fff3d6;
-      min-height: 32px;
+      min-height: 40px;
       padding: 4px 10px;
       font-size: 12px;
     }
@@ -3574,7 +3574,7 @@
         <div class="title-actions">
           <button id="btn-start-game" class="btn btn-primary btn-start-cta">🚂 旅をはじめる</button>
           <button id="btn-title-encyclopedia" class="btn btn-blue">📖 図鑑・コレクション</button>
-                    <button id="btn-title-mute" class="btn">🔊 音 ON</button>
+                    <button id="btn-title-mute" class="btn" aria-label="音のオン・オフ" aria-pressed="false">🔊 音 ON</button>
         </div>
       </div>
     </section>
@@ -3593,7 +3593,7 @@
           <button id="btn-open-missions" class="btn btn-green btn-sm btn-mission-wrap">🎯 ミッション<span id="world-mission-pip" class="mission-pip">0</span></button>
           <button id="btn-open-depot" class="btn btn-gold btn-sm">🏭 列車基地</button>
           <button id="btn-open-encyclopedia" class="btn btn-blue btn-sm">📖 図鑑・コレクション</button>
-                    <button id="btn-world-mute" class="btn btn-sm">🔊</button>
+                    <button id="btn-world-mute" class="btn btn-sm" aria-label="音のオン・オフ" aria-pressed="false">🔊</button>
         </div>
       </header>
       <div class="world-body">
@@ -3621,16 +3621,16 @@
         </div>
         <div class="top-bar-right">
           <div class="mode-toggle-wrap" role="group" aria-label="モード切替">
-            <button id="btn-puzzle-mode-rush" class="mode-toggle-btn active-rush">⚡ ドキドキ</button>
-            <button id="btn-puzzle-mode-normal" class="mode-toggle-btn">🐢 じっくり</button>
+            <button id="btn-puzzle-mode-rush" class="mode-toggle-btn active-rush" aria-pressed="false">⚡ ドキドキ</button>
+            <button id="btn-puzzle-mode-normal" class="mode-toggle-btn" aria-pressed="true">🐢 じっくり</button>
           </div>
           <span class="hud-pill">🪙 <strong id="puzzle-coins">0</strong></span>
-                    <button id="btn-puzzle-mute" class="btn btn-sm">🔊</button>
+                    <button id="btn-puzzle-mute" class="btn btn-sm" aria-label="音のオン・オフ" aria-pressed="false">🔊</button>
         </div>
       </header>
       <div class="puzzle-layout">
         <div class="puzzle-board-wrap" id="puzzle-board-wrap">
-          <canvas id="puzzle-canvas"></canvas>
+          <canvas id="puzzle-canvas" tabindex="0" aria-label="線路パズルの盤面。光っているパネルをタップ、または矢印キーでパネルを動かせます"></canvas>
           <div id="rush-derail-overlay" class="rush-derail-overlay" role="alertdialog" aria-modal="true">
             <div class="rush-derail-card">
               <span class="rush-badge">⚠️ 緊急停車！</span>
@@ -3662,7 +3662,7 @@
           <div class="story-card puzzle-route-card">
             <div style="font-size:13px;font-weight:800;color:var(--wood-mid);">📍 通過する駅の順番</div>
             <div class="route-tracker" id="puzzle-route-tracker"></div>
-            <div class="puzzle-status-msg" id="puzzle-status-msg">
+            <div class="puzzle-status-msg" id="puzzle-status-msg" role="status" aria-live="polite">
               パネルをスライドして線路をつなごう！
             </div>
           </div>

@@ -1,4 +1,26 @@
 import { SaveData, TrainColorId } from './types';
+import { REGIONS, STAGES } from './data/stages';
+import { NAVIANS } from './data/navians';
+import { OUTING_MISSIONS } from './data/missions';
+import { ALL_BADGES } from './data/collection';
+import { SPECIAL_SCHEDULES } from './data/specialSchedules';
+import { ROUTE_BRANCH_POINTS } from './data/routes';
+
+const VALID_STAGE_IDS = new Set(STAGES.map((s) => s.id));
+const VALID_REGION_IDS = new Set(REGIONS.map((r) => r.id));
+const VALID_NAVIAN_IDS = new Set(NAVIANS.map((n) => n.id));
+const VALID_MISSION_IDS = new Set(OUTING_MISSIONS.map((m) => m.id));
+const VALID_BADGE_IDS = new Set(ALL_BADGES.map((b) => b.id));
+const VALID_SCHEDULE_IDS = new Set(SPECIAL_SCHEDULES.map((s) => s.id));
+const VALID_BRANCH_IDS = new Map(
+  ROUTE_BRANCH_POINTS.map((bp) => [bp.id, new Set(bp.options.map((o) => o.id))])
+);
+
+/** 文字列配列から、有効なIDだけを重複なしで残す */
+function validIds(raw: unknown, valid: Set<string>): string[] {
+  if (!Array.isArray(raw)) return [];
+  return [...new Set(raw.filter((s): s is string => typeof s === 'string' && valid.has(s)))];
+}
 
 const SAVE_KEY = 'navian_railway_save_v1';
 const memoryFallback = new Map<string, string>();
@@ -63,15 +85,10 @@ function sanitizeSave(raw: unknown): SaveData {
     : trainLevel;
   const equippedTrainModel: 1 | 2 | 3 = (Math.min(rawModel, trainLevel) as 1 | 2 | 3);
 
-  const seats = Array.isArray(obj.assignedSeats)
-    ? obj.assignedSeats.slice(0, 6).map((s) => (typeof s === 'string' ? s : null))
-    : [...DEFAULT_SAVE.assignedSeats];
-  while (seats.length < 6) seats.push(null);
 
   const defaultOpenIds = ['meadow_1'];
-  const unlockedStages = Array.isArray(obj.unlockedStageIds) && obj.unlockedStageIds.length > 0
-    ? [...new Set(obj.unlockedStageIds.filter((s): s is string => typeof s === 'string'))]
-    : [...defaultOpenIds];
+  const unlockedStages = validIds(obj.unlockedStageIds, VALID_STAGE_IDS);
+  if (unlockedStages.length === 0) unlockedStages.push(...defaultOpenIds);
   // 旧版でIDが重複していた追加ステージ（deepsea_4等）を、前の駅クリア済みなら解放する
   const clearedForMigration = Array.isArray(obj.clearedStageIds) ? obj.clearedStageIds : [];
   for (const [prev, next] of [
@@ -84,15 +101,26 @@ function sanitizeSave(raw: unknown): SaveData {
     if (clearedForMigration.includes(prev) && !unlockedStages.includes(next)) unlockedStages.push(next);
   }
 
-  const collectedNavians = Array.isArray(obj.collectedNavianIds) && obj.collectedNavianIds.length > 0
-    ? [...new Set(obj.collectedNavianIds.filter((s): s is string => typeof s === 'string'))]
-    : ['leaf'];
+  const collectedNavians = validIds(obj.collectedNavianIds, VALID_NAVIAN_IDS);
   if (!collectedNavians.includes('leaf')) collectedNavians.unshift('leaf');
+
+  // 座席は「所持している有効なナビアン」だけ。重複乗車も除く
+  const seated = new Set<string>();
+  const seats: (string | null)[] = Array.isArray(obj.assignedSeats)
+    ? obj.assignedSeats.slice(0, 6).map((s) => {
+        if (typeof s === 'string' && collectedNavians.includes(s) && !seated.has(s)) {
+          seated.add(s);
+          return s;
+        }
+        return null;
+      })
+    : [...DEFAULT_SAVE.assignedSeats];
+  while (seats.length < 6) seats.push(null);
 
   const stationLevels: Record<string, 1 | 2 | 3> = {};
   if (obj.stationLevels && typeof obj.stationLevels === 'object') {
     for (const [k, v] of Object.entries(obj.stationLevels)) {
-      if (v === 1 || v === 2 || v === 3) {
+      if (VALID_REGION_IDS.has(k) && (v === 1 || v === 2 || v === 3)) {
         stationLevels[k] = v;
       }
     }
@@ -101,7 +129,7 @@ function sanitizeSave(raw: unknown): SaveData {
   const missionProgress: Record<string, number> = {};
   if (obj.missionProgress && typeof obj.missionProgress === 'object') {
     for (const [k, v] of Object.entries(obj.missionProgress)) {
-      if (typeof v === 'number' && Number.isFinite(v) && v >= 0) {
+      if (VALID_MISSION_IDS.has(k) && typeof v === 'number' && Number.isFinite(v) && v >= 0) {
         missionProgress[k] = Math.floor(v);
       }
     }
@@ -110,14 +138,14 @@ function sanitizeSave(raw: unknown): SaveData {
   const routeChoices: Record<string, string> = {};
   if (obj.routeChoices && typeof obj.routeChoices === 'object') {
     for (const [k, v] of Object.entries(obj.routeChoices)) {
-      if (typeof v === 'string') routeChoices[k] = v;
+      if (typeof v === 'string' && VALID_BRANCH_IDS.get(k)?.has(v)) routeChoices[k] = v;
     }
   }
 
   const specialScheduleClears: Record<string, number> = {};
   if (obj.specialScheduleClears && typeof obj.specialScheduleClears === 'object') {
     for (const [k, v] of Object.entries(obj.specialScheduleClears)) {
-      if (typeof v === 'number' && Number.isFinite(v) && v >= 0) {
+      if (VALID_SCHEDULE_IDS.has(k) && typeof v === 'number' && Number.isFinite(v) && v >= 0) {
         specialScheduleClears[k] = Math.floor(v);
       }
     }
@@ -132,38 +160,34 @@ function sanitizeSave(raw: unknown): SaveData {
     schemaVersion: 8,
     coins: Number.isFinite(obj.coins) && (obj.coins as number) >= 0 ? Math.floor(obj.coins as number) : DEFAULT_SAVE.coins,
     unlockedStageIds: unlockedStages,
-    clearedStageIds: Array.isArray(obj.clearedStageIds)
-      ? [...new Set(obj.clearedStageIds.filter((s): s is string => typeof s === 'string'))]
-      : [],
+    clearedStageIds: validIds(obj.clearedStageIds, VALID_STAGE_IDS),
     collectedNavianIds: collectedNavians,
     trainLevel,
     equippedTrainModel,
     equippedColor: validColors.includes(obj.equippedColor as TrainColorId)
       ? (obj.equippedColor as TrainColorId)
       : 'classic_red',
-    unlockedColors: Array.isArray(obj.unlockedColors) && obj.unlockedColors.length > 0
-      ? obj.unlockedColors.filter((c): c is TrainColorId => validColors.includes(c as TrainColorId))
-      : ['classic_red'],
+    unlockedColors: (() => {
+      const colors = Array.isArray(obj.unlockedColors)
+        ? [...new Set(obj.unlockedColors.filter((c): c is TrainColorId => validColors.includes(c as TrainColorId)))]
+        : [];
+      if (!colors.includes('classic_red')) colors.unshift('classic_red');
+      return colors;
+    })(),
     assignedSeats: seats,
     stationLevels,
     muted: Boolean(obj.muted),
     playMode,
     missionProgress,
-    claimedMissionIds: Array.isArray(obj.claimedMissionIds)
-      ? obj.claimedMissionIds.filter((s): s is string => typeof s === 'string')
-      : [],
-    earnedBadgeIds: Array.isArray(obj.earnedBadgeIds)
-      ? obj.earnedBadgeIds.filter((s): s is string => typeof s === 'string')
-      : [],
+    claimedMissionIds: validIds(obj.claimedMissionIds, VALID_MISSION_IDS),
+    earnedBadgeIds: validIds(obj.earnedBadgeIds, VALID_BADGE_IDS),
     currentRushStreak: Number.isFinite(obj.currentRushStreak) && (obj.currentRushStreak as number) >= 0
       ? Math.floor(obj.currentRushStreak as number)
       : 0,
     bestRushStreak: Number.isFinite(obj.bestRushStreak) && (obj.bestRushStreak as number) >= 0
       ? Math.floor(obj.bestRushStreak as number)
       : 0,
-    specialEventsCleared: Array.isArray(obj.specialEventsCleared)
-      ? obj.specialEventsCleared.filter((s): s is string => typeof s === 'string')
-      : [],
+    specialEventsCleared: validIds(obj.specialEventsCleared, VALID_STAGE_IDS),
     totalSpecialEvents: Number.isFinite(obj.totalSpecialEvents) && (obj.totalSpecialEvents as number) >= 0
       ? Math.floor(obj.totalSpecialEvents as number)
       : 0,
@@ -172,9 +196,7 @@ function sanitizeSave(raw: unknown): SaveData {
       ? Math.floor(obj.branchRoutesCleared as number)
       : 0,
     specialScheduleClears,
-    specialScheduleStamps: Array.isArray(obj.specialScheduleStamps)
-      ? obj.specialScheduleStamps.filter((s): s is string => typeof s === 'string')
-      : [],
+    specialScheduleStamps: validIds(obj.specialScheduleStamps, VALID_SCHEDULE_IDS),
     totalSpecialSchedulesCleared:
       Number.isFinite(obj.totalSpecialSchedulesCleared) && (obj.totalSpecialSchedulesCleared as number) >= 0
         ? Math.floor(obj.totalSpecialSchedulesCleared as number)

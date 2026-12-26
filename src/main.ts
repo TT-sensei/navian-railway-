@@ -267,9 +267,11 @@ class NavianRailwayApp {
     const btnR = document.getElementById('btn-puzzle-mode-rush');
     if (btnN) {
       btnN.className = `mode-toggle-btn${this.playMode === 'normal' ? ' active-normal' : ''}`;
+      btnN.setAttribute('aria-pressed', String(this.playMode === 'normal'));
     }
     if (btnR) {
       btnR.className = `mode-toggle-btn${this.playMode === 'rush' ? ' active-rush' : ''}`;
+      btnR.setAttribute('aria-pressed', String(this.playMode === 'rush'));
     }
   }
 
@@ -396,7 +398,12 @@ class NavianRailwayApp {
       e.stopPropagation();
       sound.unlock();
       sound.playClick();
-      this.showScreen('world');
+      // 初めての子は情報の多いワールドを経由せず、まず1-1のパズルへ
+      if (this.save.clearedStageIds.length === 0) {
+        this.startStage('meadow_1');
+      } else {
+        this.showScreen('world');
+      }
     });
     document.getElementById('screen-title')?.addEventListener('click', (e) => {
       const target = e.target as HTMLElement | null;
@@ -779,6 +786,9 @@ class NavianRailwayApp {
     if (wBtn) wBtn.textContent = short;
     const pBtn = document.getElementById('btn-puzzle-mute');
     if (pBtn) pBtn.textContent = short;
+    for (const btn of [tBtn, wBtn, pBtn]) {
+      btn?.setAttribute('aria-pressed', String(this.save.muted));
+    }
   }
 
   public showScreen(screen: ScreenId): void {
@@ -1152,8 +1162,8 @@ class NavianRailwayApp {
 
       <div style="margin-bottom:10px;">
         <div class="mode-toggle-wrap" role="group" aria-label="あそび方モード選択">
-          <button id="btn-drawer-mode-rush" class="mode-toggle-btn${isRush ? ' active-rush' : ''}">⚡ ドキドキ（メイン）</button>
-          <button id="btn-drawer-mode-normal" class="mode-toggle-btn${!isRush ? ' active-normal' : ''}">🐢 じっくり</button>
+          <button id="btn-drawer-mode-rush" aria-pressed="${isRush}" class="mode-toggle-btn${isRush ? ' active-rush' : ''}">⚡ ドキドキ（メイン）</button>
+          <button id="btn-drawer-mode-normal" aria-pressed="${!isRush}" class="mode-toggle-btn${!isRush ? ' active-normal' : ''}">🐢 じっくり</button>
         </div>
         <div class="mode-toggle-hint" style="${
           isRush ? '' : 'color:var(--emerald-dark);background:#ecfff3;border-color:var(--emerald);'
@@ -1647,10 +1657,17 @@ class NavianRailwayApp {
             : '⚡ 電車が走行中！先のパネルを動かして線路をつなごう！';
       }
     } else {
-      cheerLine =
-        evalRes.status === 'valid'
-          ? 'やったぁ！線路がつながったよ！「出発！」を押して走らせよう！'
-          : nav.cheerLines[this.moves % nav.cheerLines.length];
+      if (evalRes.status === 'valid') {
+        cheerLine = 'やったぁ！線路がつながったよ！「出発！」を押して走らせよう！';
+      } else if (stage.id === 'meadow_1' && !this.save.clearedStageIds.includes('meadow_1') && this.moves === 0) {
+        cheerLine = '光っているパネルをタップすると、あきマスへ動くよ。';
+      } else if (this.moves === 10) {
+        cheerLine = 'ゴールから逆向きにたどると、どうかな？';
+      } else if (this.moves === 20) {
+        cheerLine = '駅の順番を、声に出して確かめてみよう。';
+      } else {
+        cheerLine = nav.cheerLines[this.moves % nav.cheerLines.length];
+      }
     }
     this.setCheerMessage(activeCrewId, cheerLine);
     this.refreshRushHUD();
@@ -1966,6 +1983,11 @@ class NavianRailwayApp {
         if (branchBonus > 0) parts.push(`🔀ボーナス分岐 +${branchBonus} 🪙`);
         if (trackSpecialBonus > 0) parts.push(`🎁イベント駅 +${trackSpecialBonus} 🪙`);
         if (scheduleExtras.length > 0) parts.push(...scheduleExtras);
+        parts.push(
+          this.hintsUsed === 0
+            ? '💡 自分で道を見つけたね！'
+            : '💡 ヒントの道、覚えたかな？'
+        );
         stats.textContent = parts.join(' ・ ');
       }
 

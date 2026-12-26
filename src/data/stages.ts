@@ -646,7 +646,7 @@ export const STAGES: StageDef[] = [
     id: 'deepsea_1',
     regionId: 'deepsea',
     order: 21,
-    name: '11-1 真珠バルブと潮流トンネル',
+    name: '11-1 真珠バルブのトンネル',
     size: 4,
     difficultyLabel: '特別 4×4',
     shuffleMoves: 10,
@@ -654,7 +654,7 @@ export const STAGES: StageDef[] = [
     navianId: 'pearl',
     stationNames: { start: '海底入口駅', w1: '真珠ドーム駅', goal: '深海トンネル駅' },
     solvedLayout: [
-      ['S:E', 'O1:E', 'PV:A:SW', '.'],
+      ['S:E', 'EW', 'PV:A:SW', '.'],
       ['ES', 'EW', 'WN', 'NS'],
       ['NE', 'W1:EW', 'SW', 'WN'],
       ['NE', 'EW', 'WG:A:NE', 'G:W'],
